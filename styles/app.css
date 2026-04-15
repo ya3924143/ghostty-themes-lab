@@ -11,8 +11,8 @@
   --border:      rgba(255,255,255,0.07);
   --border-hover:rgba(255,255,255,0.15);
   --text:        #e2e8f0;
-  --text-muted:  #4a5568;
-  --text-dim:    #2d3748;
+  --text-muted:  #7a8ba0;
+  --text-dim:    #55677a;
   --accent:      #89b4fa;
   --accent-dim:  rgba(137,180,250,0.15);
   --success:     #a6e3a1;
@@ -826,3 +826,46 @@ input[type=range]::-webkit-slider-thumb {
 .divider { height: 1px; background: var(--border); margin: 4px 0; }
 .mt-8 { margin-top: 8px; }
 .gap-label { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; font-family: 'JetBrains Mono', monospace; }
+
+/* ── Visual Effect Toggles ───────────────────────────────────────────────── */
+.effect-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.effect-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--text);
+}
+.effect-badge {
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+}
+.neon-badge    { color: #ff7edb; background: rgba(255,126,219,.12); border: 1px solid rgba(255,126,219,.3); }
+.crt-badge     { color: #94e2d5; background: rgba(148,226,213,.10); border: 1px solid rgba(148,226,213,.25); }
+.vignette-badge{ color: #f9e2af; background: rgba(249,226,175,.10); border: 1px solid rgba(249,226,175,.25); }
+
+.toggle-btn {
+  padding: 3px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-family: 'JetBrains Mono', monospace;
+  cursor: pointer;
+  transition: all var(--transition);
+  min-width: 36px;
+}
+.toggle-btn:hover { border-color: var(--border-hover); color: var(--text); }
+.toggle-btn.on {
+  background: rgba(166,227,161,.12);
+  border-color: rgba(166,227,161,.5);
+  color: var(--success);
+}

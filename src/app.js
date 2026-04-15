@@ -15,6 +15,7 @@ const state = {
   activeConfigTab: 'install',
   filterTag: 'all',
   isBuilderMode: false,
+  effects: {},
 };
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -24,6 +25,29 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 function getMergedColors()   { return { ...state.activeTheme?.colors, ...state.customColors }; }
 function getMergedSettings() { return { ...state.activeTheme?.settings, ...state.settings }; }
 function getPromptStyle()    { return state.promptStyle || state.activeTheme?.promptStyle || 'minimal'; }
+
+function getMergedEffects() {
+  const t = state.activeTheme;
+  const base = t?.effects || {
+    glow: t?.neon || false,
+    glowStrength: t?.glowStrength || 8,
+    scanlines: false,
+    vignette: false,
+  };
+  return {
+    glow:         state.effects.glow         !== undefined ? state.effects.glow         : base.glow,
+    glowStrength: state.effects.glowStrength  !== undefined ? state.effects.glowStrength  : base.glowStrength,
+    scanlines:    state.effects.scanlines     !== undefined ? state.effects.scanlines     : base.scanlines,
+    vignette:     state.effects.vignette      !== undefined ? state.effects.vignette      : base.vignette,
+  };
+}
+
+function buildEffectOverlays(effects) {
+  return [
+    effects.scanlines ? `<div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.05) 2px,rgba(0,0,0,.05) 4px);pointer-events:none;z-index:5;border-radius:inherit"></div>` : '',
+    effects.vignette  ? `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.65) 100%);pointer-events:none;z-index:6;border-radius:inherit"></div>` : '',
+  ].join('');
+}
 
 function showToast(msg) {
   const t = $('#toast');
@@ -111,8 +135,8 @@ function filterCards(tag) {
 function renderMiniPrompt(theme) {
   const c   = theme.colors;
   const sty = theme.promptStyle;
-  const n   = theme.neon;  // neon glow flag
-  const gs  = theme.glowStrength || 8;
+  const n   = theme.effects?.glow ?? theme.neon ?? false;
+  const gs  = theme.effects?.glowStrength ?? theme.glowStrength ?? 8;
 
   // helper: apply color + optional glow
   const col = (color, extra = '') =>
@@ -304,6 +328,7 @@ function openCustomize(theme) {
   state.activeTheme  = theme;
   state.customColors = {};
   state.settings     = {};
+  state.effects      = {};
   state.promptStyle  = theme.promptStyle;
   state.isBuilderMode = false;
   showView('customize');
@@ -326,10 +351,14 @@ function renderCustomizeView() {
 
 function buildPreviewWindow(t, c, isBuilder) {
   const titlebarBg = `color-mix(in srgb, ${c.bg} 80%, black)`;
-  const n = t.neon;
-  const gs = t.glowStrength || 8;
+  const effects = getMergedEffects();
+  const gs = effects.glowStrength || 8;
+  const n = effects.glow;
+  const glowStyle = n
+    ? `box-shadow: 0 0 ${gs * 3}px ${c.cursor}55, 0 0 ${gs * 6}px ${c.cursor}28, 0 0 ${gs * 10}px ${c.cursor}12;`
+    : '';
   return `
-    <div id="live-preview" class="live-preview-wrap">
+    <div id="live-preview" class="live-preview-wrap" style="${glowStyle}">
       <div class="preview-titlebar" style="background:${titlebarBg}">
         <div class="preview-dot dot-r"></div>
         <div class="preview-dot dot-y"></div>
@@ -341,8 +370,9 @@ function buildPreviewWindow(t, c, isBuilder) {
           <div class="preview-tab inactive" style="color:${c.brightBlack}">~/projects</div>
         </div>
       </div>
-      <div class="preview-terminal" style="background:${c.bg}">
+      <div class="preview-terminal" style="background:${c.bg};position:relative">
         ${renderRichPreview({ ...t, colors: c })}
+        ${buildEffectOverlays(effects)}
       </div>
     </div>
   `;
@@ -387,12 +417,63 @@ function renderColorSections() {
   `).join('');
 }
 
+function renderEffectsPanel() {
+  const e = getMergedEffects();
+  return `
+    <div class="effect-row">
+      <div class="effect-label">
+        <span>霓虹发光</span>
+        <span class="effect-badge neon-badge">Neon</span>
+      </div>
+      <button class="toggle-btn ${e.glow ? 'on' : ''}" onclick="toggleEffect('glow')">
+        ${e.glow ? '开' : '关'}
+      </button>
+    </div>
+    ${e.glow ? `
+    <div class="slider-item" style="margin-top:10px">
+      <div class="slider-label">
+        <span>发光强度</span><span class="slider-val" id="glow-str-val">${e.glowStrength}</span>
+      </div>
+      <input type="range" min="2" max="20" step="1" value="${e.glowStrength}"
+        oninput="onEffectChange('glowStrength', parseInt(this.value)); document.getElementById('glow-str-val').textContent=this.value">
+    </div>` : ''}
+    <div class="effect-row" style="margin-top:12px">
+      <div class="effect-label">
+        <span>扫描线</span>
+        <span class="effect-badge crt-badge">CRT</span>
+      </div>
+      <button class="toggle-btn ${e.scanlines ? 'on' : ''}" onclick="toggleEffect('scanlines')">
+        ${e.scanlines ? '开' : '关'}
+      </button>
+    </div>
+    <div class="effect-row" style="margin-top:12px">
+      <div class="effect-label">
+        <span>暗角光晕</span>
+        <span class="effect-badge vignette-badge">Film</span>
+      </div>
+      <button class="toggle-btn ${e.vignette ? 'on' : ''}" onclick="toggleEffect('vignette')">
+        ${e.vignette ? '开' : '关'}
+      </button>
+    </div>
+  `;
+}
+
 function renderSettingsSections() {
   const s = getMergedSettings();
   const container = $('#settings-sections');
   if (!container) return;
 
   container.innerHTML = `
+    <!-- Visual Effects -->
+    <div class="settings-section">
+      <div class="settings-section-header" onclick="toggleSection(this)">
+        <span>✨ 视觉特效</span><span class="section-toggle">▼</span>
+      </div>
+      <div class="settings-section-body">
+        ${renderEffectsPanel()}
+      </div>
+    </div>
+
     <!-- Effects -->
     <div class="settings-section">
       <div class="settings-section-header" onclick="toggleSection(this)">
@@ -505,13 +586,23 @@ function refreshPreview() {
   const t = state.activeTheme;
   if (!t) return;
   const c = getMergedColors();
+  const effects = getMergedEffects();
   const mockTheme = { ...t, colors: c };
 
   const term = document.querySelector('.preview-terminal');
   if (term) {
     term.style.background = c.bg;
-    term.innerHTML = renderRichPreview(mockTheme);
+    term.innerHTML = renderRichPreview(mockTheme) + buildEffectOverlays(effects);
   }
+
+  const livePreview = document.querySelector('#live-preview');
+  if (livePreview) {
+    const gs = effects.glowStrength || 8;
+    livePreview.style.boxShadow = effects.glow
+      ? `0 0 ${gs * 3}px ${c.cursor}55, 0 0 ${gs * 6}px ${c.cursor}28, 0 0 ${gs * 10}px ${c.cursor}12`
+      : '';
+  }
+
   const titlebar = document.querySelector('.preview-titlebar');
   if (titlebar) titlebar.style.background = `color-mix(in srgb, ${c.bg} 80%, black)`;
 
@@ -559,6 +650,18 @@ window.toggleSection = function(header) {
 window.onSettingChange = function(key, value) {
   state.settings[key] = value;
   updateConfigTabs();
+};
+
+window.toggleEffect = function(key) {
+  const cur = getMergedEffects();
+  state.effects[key] = !cur[key];
+  renderSettingsSections();
+  refreshPreview();
+};
+
+window.onEffectChange = function(key, value) {
+  state.effects[key] = value;
+  refreshPreview();
 };
 
 window.setCursorStyle = function(style) {
@@ -638,6 +741,7 @@ function openBuilder(loadFromId) {
   state.activeTheme.ghosttyBuiltin = false;
   state.customColors = {};
   state.settings = {};
+  state.effects = {};
   state.promptStyle  = state.activeTheme.promptStyle;
   state.isBuilderMode = true;
   showView('builder');

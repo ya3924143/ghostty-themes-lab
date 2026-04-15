@@ -17,6 +17,7 @@ export const THEMES = [
   {
     id: 'tokyo-night', name: 'Tokyo Night', vibe: '都市霓虹', vibeEn: 'Urban Neon',
     tags: ['Dark', 'Powerline'], ghosttyBuiltin: true, promptStyle: 'powerline', neon: false,
+    effects: { glow: true, glowStrength: 4, scanlines: false, vignette: false },
     colors: {
       bg: '#1a1b26', fg: '#c0caf5', cursor: '#bb9af7', selection: '#283457',
       black: '#15161e',   red: '#f7768e',   green: '#9ece6a',   yellow: '#e0af68',
@@ -30,6 +31,7 @@ export const THEMES = [
   {
     id: 'dracula', name: 'Dracula', vibe: '经典吸血鬼', vibeEn: 'Vampire Classic',
     tags: ['Dark', 'Powerline'], ghosttyBuiltin: true, promptStyle: 'agnoster', neon: false,
+    effects: { glow: false, glowStrength: 8, scanlines: false, vignette: true },
     colors: {
       bg: '#282a36', fg: '#f8f8f2', cursor: '#ff79c6', selection: '#44475a',
       black: '#21222c',   red: '#ff5555',   green: '#50fa7b',   yellow: '#f1fa8c',
@@ -124,6 +126,7 @@ export const THEMES = [
   {
     id: 'moonlight', name: 'Moonlight', vibe: '月光霓虹', vibeEn: 'Moonlit Neon',
     tags: ['Dark', 'Neon'], ghosttyBuiltin: false, promptStyle: 'minimal', neon: false,
+    effects: { glow: true, glowStrength: 5, scanlines: false, vignette: false },
     installUrl: null,
     colors: {
       bg: '#212337', fg: '#c8d3f5', cursor: '#c099ff', selection: '#2f334d',
@@ -207,6 +210,7 @@ export const THEMES = [
     tags: ['Dark', 'Neon', 'Retro', 'Special'], ghosttyBuiltin: false, promptStyle: 'powerline',
     neon: true, // ← 发光效果开关
     glowStrength: 10,
+    effects: { glow: true, glowStrength: 10, scanlines: true, vignette: true },
     installUrl: null,
     colors: {
       bg: '#262335', fg: '#ffffff', cursor: '#ff7edb', selection: '#34294f',
@@ -249,6 +253,7 @@ export const THEMES = [
   {
     id: 'horizon', name: 'Horizon', vibe: '暮色地平线', vibeEn: 'Twilight Horizon',
     tags: ['Dark', 'Neon'], ghosttyBuiltin: false, promptStyle: 'minimal', neon: false,
+    effects: { glow: true, glowStrength: 4, scanlines: false, vignette: false },
     installUrl: null,
     colors: {
       bg: '#1c1e26', fg: '#e9e9f4', cursor: '#e93c58', selection: '#232530',
@@ -264,6 +269,7 @@ export const THEMES = [
     id: 'matrix', name: 'Matrix', vibe: '黑客帝国', vibeEn: 'The Matrix',
     tags: ['Dark', 'Retro', 'Special'], ghosttyBuiltin: false, promptStyle: 'retro',
     neon: true, glowStrength: 7,
+    effects: { glow: true, glowStrength: 7, scanlines: true, vignette: false },
     installUrl: null,
     colors: {
       bg: '#0d0d0d', fg: '#00cc33', cursor: '#00ff41', selection: '#003300',
@@ -307,20 +313,20 @@ export const COLOR_LABELS = {
 
 export const COLOR_GROUPS = [
   {
-    label: 'Window',
+    label: '窗口',
     zhLabel: '窗口',
     icon: '⬜',
     keys: ['bg', 'fg', 'cursor', 'selection'],
   },
   {
-    label: 'Normal Colors (0–7)',
+    label: '标准颜色 (0–7)',
     zhLabel: '标准颜色',
     icon: '🎨',
     desc: '目录·字符串·错误·数字·关键字·注释',
     keys: ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white'],
   },
   {
-    label: 'Bright Colors (8–15)',
+    label: '高亮颜色 (8–15)',
     zhLabel: '高亮颜色',
     icon: '✨',
     desc: 'Bold 文字·autosuggestion·醒目变体',
