@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300" viewBox="0 0 800 300">
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+    <filter id="shadowSm" x="-5%" y="-5%" width="115%" height="125%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="300" fill="#0a0a12"/>
+
+  <!-- Section label left -->
+  <text x="30" y="18" font-family="monospace" font-size="9" fill="#45475a" letter-spacing="2">TERMINAL PREVIEW</text>
+  <!-- Section label right -->
+  <text x="430" y="18" font-family="monospace" font-size="9" fill="#45475a" letter-spacing="2">COLOR BUILDER</text>
+
+  <!-- ═══════════════════════════════
+       LEFT: Terminal Preview
+       ═══════════════════════════════ -->
+  <g filter="url(#shadow)">
+    <!-- Terminal window -->
+    <rect x="20" y="28" width="360" height="255" rx="10" fill="#1e1e2e"/>
+    <!-- Title bar -->
+    <rect x="20" y="28" width="360" height="32" rx="10" fill="#181825"/>
+    <rect x="20" y="48" width="360" height="12" fill="#181825"/>
+    <!-- Traffic lights -->
+    <circle cx="42" cy="44" r="6" fill="#f38ba8"/>
+    <circle cx="60" cy="44" r="6" fill="#f9e2af"/>
+    <circle cx="78" cy="44" r="6" fill="#a6e3a1"/>
+    <!-- Title -->
+    <text x="200" y="49" font-family="monospace" font-size="11" fill="#cdd6f4" text-anchor="middle">ghostty — ~/projects</text>
+
+    <!-- Prompt line 1 -->
+    <text x="36" y="82" font-family="monospace" font-size="10" fill="#a6e3a1">~/projects</text>
+    <text x="106" y="82" font-family="monospace" font-size="10" fill="#89b4fa"> on</text>
+    <text x="124" y="82" font-family="monospace" font-size="10" fill="#f38ba8"> main</text>
+    <!-- Command -->
+    <text x="36" y="98" font-family="monospace" font-size="10" fill="#cba6f7">❯ </text>
+    <text x="53" y="98" font-family="monospace" font-size="10" fill="#cdd6f4">ghostty themes --preview</text>
+
+    <!-- Output block -->
+    <rect x="36" y="108" width="330" height="1" fill="#313244"/>
+    <text x="36" y="122" font-family="monospace" font-size="10" fill="#6c7086">// Catppuccin Mocha</text>
+    <text x="36" y="138" font-family="monospace" font-size="10" fill="#89b4fa">palette</text>
+    <text x="36" y="138" font-family="monospace" font-size="10" fill="#cdd6f4">           = </text>
+    <text x="36" y="138" font-family="monospace" font-size="10" fill="#a6e3a1">0=<tspan fill="#f38ba8">#45475a</tspan></text>
+    <text x="36" y="154" font-family="monospace" font-size="10" fill="#89b4fa">foreground</text>
+    <text x="36" y="154" font-family="monospace" font-size="10" fill="#cdd6f4">        = </text>
+    <text x="36" y="154" font-family="monospace" font-size="10" fill="#f9e2af">#cdd6f4</text>
+    <text x="36" y="170" font-family="monospace" font-size="10" fill="#89b4fa">background</text>
+    <text x="36" y="170" font-family="monospace" font-size="10" fill="#cdd6f4">        = </text>
+    <text x="36" y="170" font-family="monospace" font-size="10" fill="#cba6f7">#1e1e2e</text>
+    <text x="36" y="186" font-family="monospace" font-size="10" fill="#89b4fa">cursor-color</text>
+    <text x="36" y="186" font-family="monospace" font-size="10" fill="#cdd6f4">      = </text>
+    <text x="36" y="186" font-family="monospace" font-size="10" fill="#cba6f7">#cba6f7</tspan></text>
+
+    <rect x="36" y="196" width="330" height="1" fill="#313244"/>
+
+    <!-- Second prompt -->
+    <text x="36" y="212" font-family="monospace" font-size="10" fill="#cba6f7">❯ </text>
+    <text x="53" y="212" font-family="monospace" font-size="10" fill="#cdd6f4">ls themes/</text>
+    <text x="36" y="228" font-family="monospace" font-size="10" fill="#89b4fa">catppuccin-mocha.conf</text>
+    <text x="220" y="228" font-family="monospace" font-size="10" fill="#89b4fa">dracula.conf</text>
+    <text x="36" y="244" font-family="monospace" font-size="10" fill="#89b4fa">tokyo-night.conf</text>
+    <text x="220" y="244" font-family="monospace" font-size="10" fill="#89b4fa">nord.conf</text>
+    <!-- Blinking cursor -->
+    <rect x="36" y="256" width="8" height="14" rx="1" fill="#cba6f7" opacity="0.8"/>
+  </g>
+
+  <!-- ═══════════════════════════════
+       RIGHT: Color Builder UI
+       ═══════════════════════════════ -->
+  <g filter="url(#shadow)">
+    <!-- Builder panel -->
+    <rect x="410" y="28" width="370" height="255" rx="10" fill="#13111d"/>
+    <!-- Panel header -->
+    <rect x="410" y="28" width="370" height="40" rx="10" fill="#1c1928"/>
+    <rect x="410" y="56" width="370" height="12" fill="#1c1928"/>
+    <text x="430" y="52" font-family="monospace" font-size="12" fill="#c4a7e7">Custom Theme Builder</text>
+    <!-- Settings icon area -->
+    <rect x="752" y="40" width="20" height="16" rx="3" fill="#2a2440"/>
+    <rect x="755" y="43" width="14" height="2" rx="1" fill="#c4a7e7"/>
+    <rect x="755" y="47" width="14" height="2" rx="1" fill="#c4a7e7"/>
+    <rect x="755" y="51" width="14" height="2" rx="1" fill="#c4a7e7"/>
+
+    <!-- Color swatches section header -->
+    <text x="430" y="84" font-family="monospace" font-size="9" fill="#6c7086" letter-spacing="1">ANSI COLORS</text>
+
+    <!-- Swatch grid: 4x2 -->
+    <!-- Row 1 -->
+    <g filter="url(#shadowSm)">
+      <rect x="430" y="92" width="72" height="50" rx="6" fill="#45475a"/>
+      <text x="466" y="120" font-family="monospace" font-size="8" fill="#cdd6f4" text-anchor="middle">black</text>
+      <text x="466" y="131" font-family="monospace" font-size="7" fill="#9399b2" text-anchor="middle">#45475a</text>
+    </g>
+    <g filter="url(#shadowSm)">
+      <rect x="510" y="92" width="72" height="50" rx="6" fill="#f38ba8"/>
+      <text x="546" y="120" font-family="monospace" font-size="8" fill="#1e1e2e" text-anchor="middle">red</text>
+      <text x="546" y="131" font-family="monospace" font-size="7" fill="#1e1e2e" text-anchor="middle">#f38ba8</text>
+    </g>
+    <g filter="url(#shadowSm)">
+      <rect x="590" y="92" width="72" height="50" rx="6" fill="#a6e3a1"/>
+      <text x="626" y="120" font-family="monospace" font-size="8" fill="#1e1e2e" text-anchor="middle">green</text>
+      <text x="626" y="131" font-family="monospace" font-size="7" fill="#1e1e2e" text-anchor="middle">#a6e3a1</text>
+    </g>
+    <g filter="url(#shadowSm)">
+      <rect x="670" y="92" width="72" height="50" rx="6" fill="#f9e2af"/>
+      <text x="706" y="120" font-family="monospace" font-size="8" fill="#1e1e2e" text-anchor="middle">yellow</text>
+      <text x="706" y="131" font-family="monospace" font-size="7" fill="#1e1e2e" text-anchor="middle">#f9e2af</text>
+    </g>
+
+    <!-- Row 2 -->
+    <g filter="url(#shadowSm)">
+      <rect x="430" y="150" width="72" height="50" rx="6" fill="#89b4fa"/>
+      <text x="466" y="178" font-family="monospace" font-size="8" fill="#1e1e2e" text-anchor="middle">blue</text>
+      <text x="466" y="189" font-family="monospace" font-size="7" fill="#1e1e2e" text-anchor="middle">#89b4fa</text>
+    </g>
+    <g filter="url(#shadowSm)">
+      <rect x="510" y="150" width="72" height="50" rx="6" fill="#cba6f7"/>
+      <text x="546" y="178" font-family="monospace" font-size="8" fill="#1e1e2e" text-anchor="middle">magenta</text>
+      <text x="546" y="189" font-family="monospace" font-size="7" fill="#1e1e2e" text-anchor="middle">#cba6f7</text>
+    </g>
+    <g filter="url(#shadowSm)">
+      <rect x="590" y="150" width="72" height="50" rx="6" fill="#94e2d5"/>
+      <text x="626" y="178" font-family="monospace" font-size="8" fill="#1e1e2e" text-anchor="middle">cyan</text>
+      <text x="626" y="189" font-family="monospace" font-size="7" fill="#1e1e2e" text-anchor="middle">#94e2d5</text>
+    </g>
+    <g filter="url(#shadowSm)">
+      <rect x="670" y="150" width="72" height="50" rx="6" fill="#bac2de"/>
+      <text x="706" y="178" font-family="monospace" font-size="8" fill="#1e1e2e" text-anchor="middle">white</text>
+      <text x="706" y="189" font-family="monospace" font-size="7" fill="#1e1e2e" text-anchor="middle">#bac2de</text>
+    </g>
+
+    <!-- Base colors section -->
+    <rect x="430" y="212" width="350" height="1" fill="#2a2440"/>
+    <text x="430" y="226" font-family="monospace" font-size="9" fill="#6c7086" letter-spacing="1">BASE</text>
+    <!-- BG swatch -->
+    <rect x="490" y="216" width="60" height="22" rx="4" fill="#1e1e2e"/>
+    <text x="490" y="212" font-family="monospace" font-size="8" fill="#6c7086">BG</text>
+    <!-- FG swatch -->
+    <rect x="560" y="216" width="60" height="22" rx="4" fill="#cdd6f4"/>
+    <text x="560" y="212" font-family="monospace" font-size="8" fill="#6c7086">FG</text>
+    <!-- Cursor swatch -->
+    <rect x="630" y="216" width="60" height="22" rx="4" fill="#cba6f7"/>
+    <text x="630" y="212" font-family="monospace" font-size="8" fill="#6c7086">CURSOR</text>
+
+    <!-- Install button -->
+    <rect x="430" y="248" width="160" height="28" rx="6" fill="#cba6f7"/>
+    <text x="510" y="266" font-family="monospace" font-size="11" fill="#1e1e2e" text-anchor="middle" font-weight="bold">Install Theme</text>
+    <!-- Export button -->
+    <rect x="600" y="248" width="150" height="28" rx="6" fill="#2a2440" stroke="#cba6f7" stroke-width="1"/>
+    <text x="675" y="266" font-family="monospace" font-size="11" fill="#cba6f7" text-anchor="middle">Export .conf</text>
+  </g>
+</svg>

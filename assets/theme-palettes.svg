@@ -1,0 +1,270 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <!-- Background -->
+  <rect width="800" height="600" fill="#0a0a12"/>
+
+  <!-- Title -->
+  <text x="400" y="22" font-family="monospace" font-size="13" fill="#6c7086" text-anchor="middle" letter-spacing="3">ALL THEMES — COLOR PALETTES</text>
+  <rect x="30" y="28" width="740" height="1" fill="#1a1a2e"/>
+
+  <!-- Helper: each row = y_base, strip bg width 740, label area 130px, then 8 swatches of 24x18 with 4px gap -->
+  <!-- Row height = 26, start y = 35 -->
+
+  <!-- ── 1. Catppuccin Mocha ── -->
+  <rect x="30" y="35" width="740" height="24" rx="4" fill="#1e1e2e"/>
+  <text x="40" y="51" font-family="monospace" font-size="11" fill="#cdd6f4">Catppuccin Mocha</text>
+  <rect x="174" y="38" width="28" height="18" rx="2" fill="#45475a"/>
+  <rect x="206" y="38" width="28" height="18" rx="2" fill="#f38ba8"/>
+  <rect x="238" y="38" width="28" height="18" rx="2" fill="#a6e3a1"/>
+  <rect x="270" y="38" width="28" height="18" rx="2" fill="#f9e2af"/>
+  <rect x="302" y="38" width="28" height="18" rx="2" fill="#89b4fa"/>
+  <rect x="334" y="38" width="28" height="18" rx="2" fill="#cba6f7"/>
+  <rect x="366" y="38" width="28" height="18" rx="2" fill="#94e2d5"/>
+  <rect x="398" y="38" width="28" height="18" rx="2" fill="#bac2de"/>
+
+  <!-- ── 2. Tokyo Night ── -->
+  <rect x="30" y="63" width="740" height="24" rx="4" fill="#1a1b26"/>
+  <text x="40" y="79" font-family="monospace" font-size="11" fill="#c0caf5">Tokyo Night</text>
+  <rect x="174" y="66" width="28" height="18" rx="2" fill="#15161e"/>
+  <rect x="206" y="66" width="28" height="18" rx="2" fill="#f7768e"/>
+  <rect x="238" y="66" width="28" height="18" rx="2" fill="#9ece6a"/>
+  <rect x="270" y="66" width="28" height="18" rx="2" fill="#e0af68"/>
+  <rect x="302" y="66" width="28" height="18" rx="2" fill="#7aa2f7"/>
+  <rect x="334" y="66" width="28" height="18" rx="2" fill="#bb9af7"/>
+  <rect x="366" y="66" width="28" height="18" rx="2" fill="#2ac3de"/>
+  <rect x="398" y="66" width="28" height="18" rx="2" fill="#a9b1d6"/>
+
+  <!-- ── 3. Dracula ── -->
+  <rect x="30" y="91" width="740" height="24" rx="4" fill="#282a36"/>
+  <text x="40" y="107" font-family="monospace" font-size="11" fill="#f8f8f2">Dracula</text>
+  <rect x="174" y="94" width="28" height="18" rx="2" fill="#21222c"/>
+  <rect x="206" y="94" width="28" height="18" rx="2" fill="#ff5555"/>
+  <rect x="238" y="94" width="28" height="18" rx="2" fill="#50fa7b"/>
+  <rect x="270" y="94" width="28" height="18" rx="2" fill="#f1fa8c"/>
+  <rect x="302" y="94" width="28" height="18" rx="2" fill="#6272a4"/>
+  <rect x="334" y="94" width="28" height="18" rx="2" fill="#ff79c6"/>
+  <rect x="366" y="94" width="28" height="18" rx="2" fill="#8be9fd"/>
+  <rect x="398" y="94" width="28" height="18" rx="2" fill="#f8f8f2"/>
+
+  <!-- ── 4. Nord ── -->
+  <rect x="30" y="119" width="740" height="24" rx="4" fill="#2e3440"/>
+  <text x="40" y="135" font-family="monospace" font-size="11" fill="#d8dee9">Nord</text>
+  <rect x="174" y="122" width="28" height="18" rx="2" fill="#3b4252"/>
+  <rect x="206" y="122" width="28" height="18" rx="2" fill="#bf616a"/>
+  <rect x="238" y="122" width="28" height="18" rx="2" fill="#a3be8c"/>
+  <rect x="270" y="122" width="28" height="18" rx="2" fill="#ebcb8b"/>
+  <rect x="302" y="122" width="28" height="18" rx="2" fill="#81a1c1"/>
+  <rect x="334" y="122" width="28" height="18" rx="2" fill="#b48ead"/>
+  <rect x="366" y="122" width="28" height="18" rx="2" fill="#88c0d0"/>
+  <rect x="398" y="122" width="28" height="18" rx="2" fill="#e5e9f0"/>
+
+  <!-- ── 5. Gruvbox Dark ── -->
+  <rect x="30" y="147" width="740" height="24" rx="4" fill="#282828"/>
+  <text x="40" y="163" font-family="monospace" font-size="11" fill="#ebdbb2">Gruvbox Dark</text>
+  <rect x="174" y="150" width="28" height="18" rx="2" fill="#282828"/>
+  <rect x="174" y="150" width="28" height="18" rx="2" fill="none" stroke="#3c3836" stroke-width="1"/>
+  <rect x="206" y="150" width="28" height="18" rx="2" fill="#cc241d"/>
+  <rect x="238" y="150" width="28" height="18" rx="2" fill="#98971a"/>
+  <rect x="270" y="150" width="28" height="18" rx="2" fill="#d79921"/>
+  <rect x="302" y="150" width="28" height="18" rx="2" fill="#458588"/>
+  <rect x="334" y="150" width="28" height="18" rx="2" fill="#b16286"/>
+  <rect x="366" y="150" width="28" height="18" rx="2" fill="#689d6a"/>
+  <rect x="398" y="150" width="28" height="18" rx="2" fill="#a89984"/>
+
+  <!-- ── 6. Rosé Pine ── -->
+  <rect x="30" y="175" width="740" height="24" rx="4" fill="#191724"/>
+  <text x="40" y="191" font-family="monospace" font-size="11" fill="#e0def4">Rosé Pine</text>
+  <rect x="174" y="178" width="28" height="18" rx="2" fill="#26233a"/>
+  <rect x="206" y="178" width="28" height="18" rx="2" fill="#eb6f92"/>
+  <rect x="238" y="178" width="28" height="18" rx="2" fill="#31748f"/>
+  <rect x="270" y="178" width="28" height="18" rx="2" fill="#f6c177"/>
+  <rect x="302" y="178" width="28" height="18" rx="2" fill="#9ccfd8"/>
+  <rect x="334" y="178" width="28" height="18" rx="2" fill="#c4a7e7"/>
+  <rect x="366" y="178" width="28" height="18" rx="2" fill="#ebbcba"/>
+  <rect x="398" y="178" width="28" height="18" rx="2" fill="#e0def4"/>
+
+  <!-- ── 7. Kanagawa ── -->
+  <rect x="30" y="203" width="740" height="24" rx="4" fill="#1f1f28"/>
+  <text x="40" y="219" font-family="monospace" font-size="11" fill="#dcd7ba">Kanagawa</text>
+  <rect x="174" y="206" width="28" height="18" rx="2" fill="#16161d"/>
+  <rect x="206" y="206" width="28" height="18" rx="2" fill="#c34043"/>
+  <rect x="238" y="206" width="28" height="18" rx="2" fill="#76946a"/>
+  <rect x="270" y="206" width="28" height="18" rx="2" fill="#c0a36e"/>
+  <rect x="302" y="206" width="28" height="18" rx="2" fill="#7e9cd8"/>
+  <rect x="334" y="206" width="28" height="18" rx="2" fill="#957fb8"/>
+  <rect x="366" y="206" width="28" height="18" rx="2" fill="#6a9589"/>
+  <rect x="398" y="206" width="28" height="18" rx="2" fill="#c8c093"/>
+
+  <!-- ── 8. Everforest ── -->
+  <rect x="30" y="231" width="740" height="24" rx="4" fill="#2d353b"/>
+  <text x="40" y="247" font-family="monospace" font-size="11" fill="#d3c6aa">Everforest</text>
+  <rect x="174" y="234" width="28" height="18" rx="2" fill="#475258"/>
+  <rect x="206" y="234" width="28" height="18" rx="2" fill="#e67e80"/>
+  <rect x="238" y="234" width="28" height="18" rx="2" fill="#a7c080"/>
+  <rect x="270" y="234" width="28" height="18" rx="2" fill="#dbbc7f"/>
+  <rect x="302" y="234" width="28" height="18" rx="2" fill="#7fbbb3"/>
+  <rect x="334" y="234" width="28" height="18" rx="2" fill="#d699b6"/>
+  <rect x="366" y="234" width="28" height="18" rx="2" fill="#83c092"/>
+  <rect x="398" y="234" width="28" height="18" rx="2" fill="#d3c6aa"/>
+
+  <!-- ── 9. One Dark ── -->
+  <rect x="30" y="259" width="740" height="24" rx="4" fill="#282c34"/>
+  <text x="40" y="275" font-family="monospace" font-size="11" fill="#abb2bf">One Dark</text>
+  <rect x="174" y="262" width="28" height="18" rx="2" fill="#282c34"/>
+  <rect x="174" y="262" width="28" height="18" rx="2" fill="none" stroke="#3e4452" stroke-width="1"/>
+  <rect x="206" y="262" width="28" height="18" rx="2" fill="#e06c75"/>
+  <rect x="238" y="262" width="28" height="18" rx="2" fill="#98c379"/>
+  <rect x="270" y="262" width="28" height="18" rx="2" fill="#e5c07b"/>
+  <rect x="302" y="262" width="28" height="18" rx="2" fill="#61afef"/>
+  <rect x="334" y="262" width="28" height="18" rx="2" fill="#c678dd"/>
+  <rect x="366" y="262" width="28" height="18" rx="2" fill="#56b6c2"/>
+  <rect x="398" y="262" width="28" height="18" rx="2" fill="#abb2bf"/>
+
+  <!-- ── 10. Moonlight ── -->
+  <rect x="30" y="287" width="740" height="24" rx="4" fill="#1b1d2b"/>
+  <text x="40" y="303" font-family="monospace" font-size="11" fill="#c8d3f5">Moonlight</text>
+  <rect x="174" y="290" width="28" height="18" rx="2" fill="#1b1d2b"/>
+  <rect x="174" y="290" width="28" height="18" rx="2" fill="none" stroke="#2f334d" stroke-width="1"/>
+  <rect x="206" y="290" width="28" height="18" rx="2" fill="#ff757f"/>
+  <rect x="238" y="290" width="28" height="18" rx="2" fill="#c3e88d"/>
+  <rect x="270" y="290" width="28" height="18" rx="2" fill="#ffc777"/>
+  <rect x="302" y="290" width="28" height="18" rx="2" fill="#82aaff"/>
+  <rect x="334" y="290" width="28" height="18" rx="2" fill="#c099ff"/>
+  <rect x="366" y="290" width="28" height="18" rx="2" fill="#86e1fc"/>
+  <rect x="398" y="290" width="28" height="18" rx="2" fill="#c8d3f5"/>
+
+  <!-- ── 11. Ayu Dark ── -->
+  <rect x="30" y="315" width="740" height="24" rx="4" fill="#0d1017"/>
+  <text x="40" y="331" font-family="monospace" font-size="11" fill="#bfbdb6">Ayu Dark</text>
+  <rect x="174" y="318" width="28" height="18" rx="2" fill="#0d1017"/>
+  <rect x="174" y="318" width="28" height="18" rx="2" fill="none" stroke="#1a1f29" stroke-width="1"/>
+  <rect x="206" y="318" width="28" height="18" rx="2" fill="#f07178"/>
+  <rect x="238" y="318" width="28" height="18" rx="2" fill="#aad94c"/>
+  <rect x="270" y="318" width="28" height="18" rx="2" fill="#ffb454"/>
+  <rect x="302" y="318" width="28" height="18" rx="2" fill="#59c2ff"/>
+  <rect x="334" y="318" width="28" height="18" rx="2" fill="#d2a6ff"/>
+  <rect x="366" y="318" width="28" height="18" rx="2" fill="#95e6cb"/>
+  <rect x="398" y="318" width="28" height="18" rx="2" fill="#bfbdb6"/>
+
+  <!-- ── 12. Material Palenight ── -->
+  <rect x="30" y="343" width="740" height="24" rx="4" fill="#292d3e"/>
+  <text x="40" y="359" font-family="monospace" font-size="11" fill="#d0d0d0">Material Palenight</text>
+  <rect x="174" y="346" width="28" height="18" rx="2" fill="#292d3e"/>
+  <rect x="174" y="346" width="28" height="18" rx="2" fill="none" stroke="#444267" stroke-width="1"/>
+  <rect x="206" y="346" width="28" height="18" rx="2" fill="#f07178"/>
+  <rect x="238" y="346" width="28" height="18" rx="2" fill="#c3e88d"/>
+  <rect x="270" y="346" width="28" height="18" rx="2" fill="#ffcb6b"/>
+  <rect x="302" y="346" width="28" height="18" rx="2" fill="#82aaff"/>
+  <rect x="334" y="346" width="28" height="18" rx="2" fill="#c792ea"/>
+  <rect x="366" y="346" width="28" height="18" rx="2" fill="#89ddff"/>
+  <rect x="398" y="346" width="28" height="18" rx="2" fill="#d0d0d0"/>
+
+  <!-- ── 13. Catppuccin Latte (light) ── -->
+  <rect x="30" y="371" width="740" height="24" rx="4" fill="#eff1f5"/>
+  <text x="40" y="387" font-family="monospace" font-size="11" fill="#4c4f69">Catppuccin Latte</text>
+  <rect x="174" y="374" width="28" height="18" rx="2" fill="#5c5f77"/>
+  <rect x="206" y="374" width="28" height="18" rx="2" fill="#d20f39"/>
+  <rect x="238" y="374" width="28" height="18" rx="2" fill="#40a02b"/>
+  <rect x="270" y="374" width="28" height="18" rx="2" fill="#df8e1d"/>
+  <rect x="302" y="374" width="28" height="18" rx="2" fill="#1e66f5"/>
+  <rect x="334" y="374" width="28" height="18" rx="2" fill="#8839ef"/>
+  <rect x="366" y="374" width="28" height="18" rx="2" fill="#179299"/>
+  <rect x="398" y="374" width="28" height="18" rx="2" fill="#acb0be"/>
+
+  <!-- ── 14. Gruvbox Light (light) ── -->
+  <rect x="30" y="399" width="740" height="24" rx="4" fill="#fbf1c7"/>
+  <text x="40" y="415" font-family="monospace" font-size="11" fill="#3c3836">Gruvbox Light</text>
+  <rect x="174" y="402" width="28" height="18" rx="2" fill="#fbf1c7"/>
+  <rect x="174" y="402" width="28" height="18" rx="2" fill="none" stroke="#d5c4a1" stroke-width="1"/>
+  <rect x="206" y="402" width="28" height="18" rx="2" fill="#9d0006"/>
+  <rect x="238" y="402" width="28" height="18" rx="2" fill="#79740e"/>
+  <rect x="270" y="402" width="28" height="18" rx="2" fill="#b57614"/>
+  <rect x="302" y="402" width="28" height="18" rx="2" fill="#076678"/>
+  <rect x="334" y="402" width="28" height="18" rx="2" fill="#8f3f71"/>
+  <rect x="366" y="402" width="28" height="18" rx="2" fill="#427b58"/>
+  <rect x="398" y="402" width="28" height="18" rx="2" fill="#3c3836"/>
+
+  <!-- ── 15. Solarized Dark ── -->
+  <rect x="30" y="427" width="740" height="24" rx="4" fill="#002b36"/>
+  <text x="40" y="443" font-family="monospace" font-size="11" fill="#eee8d5">Solarized Dark</text>
+  <rect x="174" y="430" width="28" height="18" rx="2" fill="#073642"/>
+  <rect x="206" y="430" width="28" height="18" rx="2" fill="#dc322f"/>
+  <rect x="238" y="430" width="28" height="18" rx="2" fill="#859900"/>
+  <rect x="270" y="430" width="28" height="18" rx="2" fill="#b58900"/>
+  <rect x="302" y="430" width="28" height="18" rx="2" fill="#268bd2"/>
+  <rect x="334" y="430" width="28" height="18" rx="2" fill="#6c71c4"/>
+  <rect x="366" y="430" width="28" height="18" rx="2" fill="#2aa198"/>
+  <rect x="398" y="430" width="28" height="18" rx="2" fill="#eee8d5"/>
+
+  <!-- ── 16. Synthwave '84 ── -->
+  <rect x="30" y="455" width="740" height="24" rx="4" fill="#262335"/>
+  <text x="40" y="471" font-family="monospace" font-size="11" fill="#ffffff">Synthwave '84</text>
+  <rect x="174" y="458" width="28" height="18" rx="2" fill="#262335"/>
+  <rect x="174" y="458" width="28" height="18" rx="2" fill="none" stroke="#3d3655" stroke-width="1"/>
+  <rect x="206" y="458" width="28" height="18" rx="2" fill="#fe4450"/>
+  <rect x="238" y="458" width="28" height="18" rx="2" fill="#72f1b8"/>
+  <rect x="270" y="458" width="28" height="18" rx="2" fill="#fede5d"/>
+  <rect x="302" y="458" width="28" height="18" rx="2" fill="#03edf9"/>
+  <rect x="334" y="458" width="28" height="18" rx="2" fill="#ff7edb"/>
+  <rect x="366" y="458" width="28" height="18" rx="2" fill="#36f9f6"/>
+  <rect x="398" y="458" width="28" height="18" rx="2" fill="#ffffff"/>
+
+  <!-- ── 17. Oxocarbon ── -->
+  <rect x="30" y="483" width="740" height="24" rx="4" fill="#161616"/>
+  <text x="40" y="499" font-family="monospace" font-size="11" fill="#dde1e6">Oxocarbon</text>
+  <rect x="174" y="486" width="28" height="18" rx="2" fill="#262626"/>
+  <rect x="206" y="486" width="28" height="18" rx="2" fill="#ff7eb6"/>
+  <rect x="238" y="486" width="28" height="18" rx="2" fill="#42be65"/>
+  <rect x="270" y="486" width="28" height="18" rx="2" fill="#ffe97b"/>
+  <rect x="302" y="486" width="28" height="18" rx="2" fill="#78a9ff"/>
+  <rect x="334" y="486" width="28" height="18" rx="2" fill="#be95ff"/>
+  <rect x="366" y="486" width="28" height="18" rx="2" fill="#08bdba"/>
+  <rect x="398" y="486" width="28" height="18" rx="2" fill="#dde1e6"/>
+
+  <!-- ── 18. Nightfox ── -->
+  <rect x="30" y="511" width="740" height="24" rx="4" fill="#192330"/>
+  <text x="40" y="527" font-family="monospace" font-size="11" fill="#dfdfe0">Nightfox</text>
+  <rect x="174" y="514" width="28" height="18" rx="2" fill="#393b44"/>
+  <rect x="206" y="514" width="28" height="18" rx="2" fill="#c94f6d"/>
+  <rect x="238" y="514" width="28" height="18" rx="2" fill="#81b29a"/>
+  <rect x="270" y="514" width="28" height="18" rx="2" fill="#dbc074"/>
+  <rect x="302" y="514" width="28" height="18" rx="2" fill="#719cd6"/>
+  <rect x="334" y="514" width="28" height="18" rx="2" fill="#9d79d6"/>
+  <rect x="366" y="514" width="28" height="18" rx="2" fill="#63cdcf"/>
+  <rect x="398" y="514" width="28" height="18" rx="2" fill="#dfdfe0"/>
+
+  <!-- ── 19. Horizon ── -->
+  <rect x="30" y="539" width="740" height="24" rx="4" fill="#16161c"/>
+  <text x="40" y="555" font-family="monospace" font-size="11" fill="#e9e9f4">Horizon</text>
+  <rect x="174" y="542" width="28" height="18" rx="2" fill="#16161c"/>
+  <rect x="174" y="542" width="28" height="18" rx="2" fill="none" stroke="#232530" stroke-width="1"/>
+  <rect x="206" y="542" width="28" height="18" rx="2" fill="#e93c58"/>
+  <rect x="238" y="542" width="28" height="18" rx="2" fill="#29d398"/>
+  <rect x="270" y="542" width="28" height="18" rx="2" fill="#fab795"/>
+  <rect x="302" y="542" width="28" height="18" rx="2" fill="#25b0bc"/>
+  <rect x="334" y="542" width="28" height="18" rx="2" fill="#b877db"/>
+  <rect x="366" y="542" width="28" height="18" rx="2" fill="#f09483"/>
+  <rect x="398" y="542" width="28" height="18" rx="2" fill="#e9e9f4"/>
+
+  <!-- ── 20. Matrix ── -->
+  <rect x="30" y="567" width="740" height="24" rx="4" fill="#0d0d0d"/>
+  <text x="40" y="583" font-family="monospace" font-size="11" fill="#a0ffb0">Matrix</text>
+  <rect x="174" y="570" width="28" height="18" rx="2" fill="#0d0d0d"/>
+  <rect x="174" y="570" width="28" height="18" rx="2" fill="none" stroke="#1a1a1a" stroke-width="1"/>
+  <rect x="206" y="570" width="28" height="18" rx="2" fill="#ff3333"/>
+  <rect x="238" y="570" width="28" height="18" rx="2" fill="#00ff41"/>
+  <rect x="270" y="570" width="28" height="18" rx="2" fill="#33ff66"/>
+  <rect x="302" y="570" width="28" height="18" rx="2" fill="#00bb33"/>
+  <rect x="334" y="570" width="28" height="18" rx="2" fill="#007722"/>
+  <rect x="366" y="570" width="28" height="18" rx="2" fill="#00cc33"/>
+  <rect x="398" y="570" width="28" height="18" rx="2" fill="#a0ffb0"/>
+
+  <!-- Column header labels (shown once at top right of swatch area) -->
+  <text x="188" y="33" font-family="monospace" font-size="7" fill="#45475a" text-anchor="middle">blk</text>
+  <text x="220" y="33" font-family="monospace" font-size="7" fill="#45475a" text-anchor="middle">red</text>
+  <text x="252" y="33" font-family="monospace" font-size="7" fill="#45475a" text-anchor="middle">grn</text>
+  <text x="284" y="33" font-family="monospace" font-size="7" fill="#45475a" text-anchor="middle">yel</text>
+  <text x="316" y="33" font-family="monospace" font-size="7" fill="#45475a" text-anchor="middle">blu</text>
+  <text x="348" y="33" font-family="monospace" font-size="7" fill="#45475a" text-anchor="middle">mag</text>
+  <text x="380" y="33" font-family="monospace" font-size="7" fill="#45475a" text-anchor="middle">cyn</text>
+  <text x="412" y="33" font-family="monospace" font-size="7" fill="#45475a" text-anchor="middle">wht</text>
+</svg>

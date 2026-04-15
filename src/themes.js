@@ -1,6 +1,6 @@
 // ghostty-themes-lab · themes.js
 
-export const THEMES = [
+const THEMES = [
   {
     id: 'catppuccin-mocha', name: 'Catppuccin Mocha', vibe: '现代优雅', vibeEn: 'Modern Elegance',
     tags: ['Dark', 'Minimal'], ghosttyBuiltin: true, promptStyle: 'minimal', neon: false,
@@ -286,7 +286,7 @@ export const THEMES = [
 // ── Color metadata ────────────────────────────────────────────────────────────
 
 // Full 16-color label with semantic meaning
-export const COLOR_LABELS = {
+const COLOR_LABELS = {
   bg:             { label: 'Background',         zh: '背景色',      semantic: '窗口底色' },
   fg:             { label: 'Foreground',          zh: '前景/文字',   semantic: '默认文字颜色' },
   cursor:         { label: 'Cursor',             zh: '光标',        semantic: '光标和高亮颜色' },
@@ -311,7 +311,7 @@ export const COLOR_LABELS = {
   brightWhite:    { label: 'Bright White (15)',   zh: '亮白·粗体',   semantic: 'Bold 文字·最亮前景' },
 };
 
-export const COLOR_GROUPS = [
+const COLOR_GROUPS = [
   {
     label: '窗口',
     zhLabel: '窗口',
@@ -334,7 +334,7 @@ export const COLOR_GROUPS = [
   },
 ];
 
-export const PROMPT_STYLES = [
+const PROMPT_STYLES = [
   { id: 'minimal',      label: 'Starship Minimal',  desc: ' ~/projects  main ❯',       icon: '❯' },
   { id: 'powerline',    label: 'Powerline Segments', desc: ' ~/projects  main $',       icon: '' },
   { id: 'pure',         label: 'Pure (2-line)',       desc: '~/projects main\n❯',        icon: '·' },
@@ -343,7 +343,7 @@ export const PROMPT_STYLES = [
   { id: 'retro',        label: 'Retro user@host',    desc: 'user@mac:~/dir$',           icon: '$' },
 ];
 
-export const FONTS = [
+const FONTS = [
   'JetBrainsMono Nerd Font',
   'Hack Nerd Font',
   'FiraCode Nerd Font',
@@ -353,7 +353,7 @@ export const FONTS = [
   'Source Code Pro',
 ];
 
-export const FISH_PLUGINS = [
+const FISH_PLUGINS = [
   { id: 'z',        pkg: 'jethrokuan/z',              label: 'z — 目录跳转',        desc: 'z proj → 跳到最近访问的 proj 目录' },
   { id: 'fzf',      pkg: 'PatrickF1/fzf.fish',        label: 'fzf — 模糊搜索',      desc: 'Ctrl+R 历史 · Ctrl+F 文件搜索' },
   { id: 'nvm',      pkg: 'jorgebucaran/nvm.fish',      label: 'nvm — Node 版本管理', desc: 'nvm install lts / nvm use 20' },
@@ -361,7 +361,7 @@ export const FISH_PLUGINS = [
   { id: 'done',     pkg: 'franciscolourenco/done',     label: 'Done — 任务通知',     desc: '长任务(>5s)完成后发送系统通知' },
 ];
 
-export const BLANK_THEME = {
+const BLANK_THEME = {
   id: 'custom', name: 'My Custom Theme', vibe: '自定义', vibeEn: 'Custom',
   tags: [], ghosttyBuiltin: false, promptStyle: 'minimal', neon: false, installUrl: null,
   colors: {

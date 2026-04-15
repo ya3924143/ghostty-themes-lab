@@ -1,57 +1,86 @@
+<div align="center">
+
 # 👻 Ghostty Themes Lab
 
-**20 terminal theme presets for Ghostty + Fish + Starship — fully customizable, one-click install.**
+**20 beautiful terminal themes for Ghostty + Fish + Starship — pick, customize, install.**
 
-[**→ Open the Configurator**](https://waino.github.io/ghostty-themes-lab)
+[**→ Open Live Demo**](https://ya3924143.github.io/ghostty-themes-lab)
+
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+![Themes](https://img.shields.io/badge/Themes-20-blueviolet)
+![No Build Step](https://img.shields.io/badge/No_Build_Step-✓-brightgreen)
+![Fish + Starship](https://img.shields.io/badge/Fish_+_Starship-✓-orange)
+
+</div>
+
+---
+
+<div align="center">
+  <img src="assets/preview-gallery.svg" alt="Theme Gallery Preview" width="100%">
+</div>
 
 ---
 
 ## What is this?
 
-A browser-based theme configurator for [Ghostty](https://ghostty.org) terminal. You:
+A browser-based configurator for [Ghostty](https://ghostty.org) terminal. Open it, pick a theme, tweak colors, copy the install script. That's it.
 
-1. **Browse** 20 curated presets (dark, light, neon, retro, and more)
-2. **Customize** every color via live color pickers — preview updates instantly
-3. **Configure** prompt style, opacity, blur, font, Fish plugins
-4. **Copy** the generated one-click install script
+One script handles the rest: backs up your existing configs, writes `~/.config/ghostty/config`, `~/.config/fish/config.fish`, and `~/.config/starship.toml`, and installs Fish/Starship via Homebrew if they aren't already there.
 
-One script handles everything: backs up your existing configs, writes Ghostty + Fish + Starship configs, installs Fish/Starship via Homebrew if missing, and downloads theme files for non-built-in themes.
+**No server. No build step. Just open `index.html`.**
 
 ---
 
-## Included Themes
+## Features
 
-| # | Theme | Vibe | Ghostty Built-in |
-|---|-------|------|:---:|
-| 1 | Catppuccin Mocha | 现代优雅 | ✓ |
-| 2 | Tokyo Night | 都市霓虹 | ✓ |
-| 3 | Dracula | 经典吸血鬼 | ✓ |
-| 4 | Nord | 极地冰川 | ✓ |
-| 5 | Gruvbox Dark | 复古暖调 | ✓ |
-| 6 | Rosé Pine | 樱花墨水 | — |
-| 7 | Kanagawa | 日式禅意 | — |
-| 8 | Everforest | 森林秘境 | — |
-| 9 | One Dark | Atom 经典 | ✓ |
-| 10 | Moonlight | 月光霓虹 | — |
-| 11 | Ayu Dark | 暗夜橙焰 | — |
-| 12 | Material Palenight | 柔紫暮色 | — |
-| 13 | Catppuccin Latte | 奶咖清晨 | ✓ |
-| 14 | Gruvbox Light | 午后暖阳 | ✓ |
-| 15 | Solarized Dark | 十年经典 | ✓ |
-| 16 | Synthwave '84 | 霓虹复古 | — |
-| 17 | Oxocarbon | IBM 极简 | — |
-| 18 | Nightfox | 深蓝夜狐 | — |
-| 19 | Horizon | 暮色地平线 | — |
-| 20 | Matrix | 黑客帝国 | — |
+- **20 curated theme presets** — dark, light, neon, retro, and everything in between
+- **Live color customization** — 18 ANSI colors + background, foreground, cursor, selection — all editable with color pickers, preview updates instantly
+- **Custom theme builder** — start blank or load any preset, randomize to get a harmonious palette, export the result
+- **One-click install script** — generates a ready-to-paste shell script that sets up your entire terminal stack
+
+---
+
+## Theme Gallery
+
+<div align="center">
+  <img src="assets/theme-palettes.svg" alt="All 20 Theme Color Palettes" width="100%">
+</div>
+
+| # | Theme | Vibe | Tags | Ghostty Built-in |
+|---|-------|------|------|:---:|
+| 1 | **Catppuccin Mocha** | 现代优雅 | dark, pastel, warm | ✓ |
+| 2 | **Tokyo Night** | 都市霓虹 | dark, blue, neon | ✓ |
+| 3 | **Dracula** | 经典吸血鬼 | dark, purple, classic | ✓ |
+| 4 | **Nord** | 极地冰川 | dark, arctic, minimal | ✓ |
+| 5 | **Gruvbox Dark** | 复古暖调 | dark, retro, warm | ✓ |
+| 6 | **Rosé Pine** | 樱花墨水 | dark, rose, soft | — |
+| 7 | **Kanagawa** | 日式禅意 | dark, japanese, subtle | — |
+| 8 | **Everforest** | 森林秘境 | dark, green, nature | — |
+| 9 | **One Dark** | Atom 经典 | dark, classic, atom | ✓ |
+| 10 | **Moonlight** | 月光霓虹 | dark, blue, neon | — |
+| 11 | **Ayu Dark** | 暗夜橙焰 | dark, orange, vibrant | — |
+| 12 | **Material Palenight** | 柔紫暮色 | dark, purple, material | — |
+| 13 | **Catppuccin Latte** | 奶咖清晨 | **light**, pastel, warm | ✓ |
+| 14 | **Gruvbox Light** | 午后暖阳 | **light**, retro, warm | ✓ |
+| 15 | **Solarized Dark** | 十年经典 | dark, classic, timeless | ✓ |
+| 16 | **Synthwave '84** | 霓虹复古 | neon, retro, pink | — |
+| 17 | **Oxocarbon** | IBM 极简 | dark, minimal, IBM | — |
+| 18 | **Nightfox** | 深蓝夜狐 | dark, blue, cool | — |
+| 19 | **Horizon** | 暮色地平线 | dark, sunset, warm | — |
+| 20 | **Matrix** | 黑客帝国 | neon, green, hacker | — |
+
+> Themes marked ✓ use Ghostty's built-in palette. Others download the theme file automatically during install.
 
 ---
 
 ## Prompt Styles
 
-| Style | Look | Inspired by |
-|-------|------|-------------|
-| **Starship Minimal** | ` ~/projects  main ❯` | [Starship](https://starship.rs) |
-| **Powerline** | ` ~/projects  main $` | [Powerlevel10k](https://github.com/romkatv/powerlevel10k) |
+Six Starship prompt configurations to choose from:
+
+| Style | Preview | Inspired by |
+|-------|---------|-------------|
+| **Starship Minimal** | `~/projects  main ❯` | [Starship](https://starship.rs) |
+| **Powerline** | `~/projects  main $` | [Powerlevel10k](https://github.com/romkatv/powerlevel10k) |
 | **Pure (2-line)** | `~/projects main` / `❯` | [pure](https://github.com/sindresorhus/pure) |
 | **OMZ Robbyrussell** | `➜ projects git:(main) ✗` | [oh-my-zsh](https://github.com/ohmyzsh/ohmyzsh) |
 | **OMZ Agnoster** | `user  ~/dir  main ` | [oh-my-zsh agnoster](https://github.com/ohmyzsh/ohmyzsh/wiki/Themes#agnoster) |
@@ -59,92 +88,84 @@ One script handles everything: backs up your existing configs, writes Ghostty + 
 
 ---
 
+## Custom Builder
+
+Don't love any of the presets? Build your own.
+
+<div align="center">
+  <img src="assets/preview-builder.svg" alt="Custom Theme Builder" width="100%">
+</div>
+
+- Load any preset as a starting point, or start from a blank slate
+- Edit all 18 ANSI terminal colors individually
+- Hit **Randomize** to generate a harmonious palette — useful for breaking out of a rut
+- Visual effects: neon glow, CRT scanlines, vignette
+- Same live preview and install script generation as the presets
+
+---
+
 ## Fish vs Oh My Zsh — Feature Map
 
-This setup brings OMZ's best features to Fish shell:
+Coming from Zsh/OMZ? Fish has most of it built in:
 
-| OMZ Feature | Fish Equivalent | Source |
-|-------------|-----------------|--------|
-| zsh-syntax-highlighting | **Built-in** ✓ | Fish native |
-| zsh-autosuggestions | **Built-in** ✓ | Fish native |
-| history-substring-search | **Built-in** ✓ | Fish native |
-| smart tab completion | **Built-in** ✓ | Fish native |
+| OMZ / Zsh Feature | Fish Equivalent | Notes |
+|-------------------|-----------------|-------|
+| zsh-syntax-highlighting | Built-in | Fish native |
+| zsh-autosuggestions | Built-in | Fish native |
+| history-substring-search | Built-in | Fish native |
+| Smart tab completion | Built-in | Fish native |
 | `z` / autojump | `jethrokuan/z` | Fisher plugin |
 | fzf integration | `PatrickF1/fzf.fish` | Fisher plugin |
 | nvm support | `jorgebucaran/nvm.fish` | Fisher plugin |
-| autopair `()[]{}` | `jorgebucaran/autopair.fish` | Fisher plugin |
-| git aliases (gs, glo…) | `~/.config/fish/config.fish` | Included in config |
-| Powerlevel10k prompt | **Starship** | Cross-shell |
+| Autopair `()[]{}""` | `jorgebucaran/autopair.fish` | Fisher plugin |
+| Done notifications | `franciscolourenco/done` | Fisher plugin |
+| git aliases (`gs`, `glo`…) | `~/.config/fish/config.fish` | Included in generated config |
+| Powerlevel10k prompt | Starship | Cross-shell |
+
+All Fisher plugins are optional — toggle them on/off in the configurator before generating your install script.
 
 ---
 
-## Customizable Settings
+## Quick Start
 
-For every theme you can change:
-
-- **14 colors** — background, foreground, cursor, selection, and all 8 ANSI terminal colors
-- **Window opacity** (0.5 – 1.0) and **blur** (0 – 30)
-- **Cursor style** — bar / block / underline
-- **Horizontal and vertical padding**
-- **Prompt style** — 6 options
-- **Font family** and font size
-- **Fish plugins** — enable/disable with checkboxes
-
----
-
-## Custom Builder
-
-The **Custom Builder** tab lets you assemble a theme from scratch:
-
-- Start blank or load any of the 20 presets as a base
-- Full color grid — edit all 14 colors individually
-- 🎲 **Randomize** button generates random harmonious palettes
-- Live terminal preview updates as you pick colors
-- Same config generation + install script
-
----
-
-## Generated Files
-
-The install script produces/updates three files:
-
-```
-~/.config/ghostty/config    ← Ghostty terminal config
-~/.config/fish/config.fish  ← Fish shell config + aliases
-~/.config/starship.toml     ← Starship prompt config
+```bash
+git clone https://github.com/ya3924143/ghostty-themes-lab
+cd ghostty-themes-lab
+open index.html
 ```
 
-Existing configs are backed up as `*.bak` before overwriting.
+That's it. No server, no build step, no dependencies.
+
+Pick a theme → tweak settings → copy the install script → paste it in your terminal.
+
+---
+
+## What the Install Script Does
+
+```
+~/.config/ghostty/config    ← written (existing file backed up as *.bak)
+~/.config/fish/config.fish  ← written (existing file backed up as *.bak)
+~/.config/starship.toml     ← written (existing file backed up as *.bak)
+```
+
+It also runs `brew install fish starship` and `fisher install …` for any enabled plugins, skipping anything already installed.
 
 ---
 
 ## Requirements
 
-- **macOS** (Ghostty is macOS-native; Fish/Starship are cross-platform)
-- **Homebrew** — for installing Fish and Starship if not present
-- **Ghostty 1.0+** — [ghostty.org](https://ghostty.org)
-- **A Nerd Font** — [nerdfonts.com](https://www.nerdfonts.com) — JetBrains Mono is included
+| Requirement | Notes |
+|-------------|-------|
+| **macOS** | Ghostty is macOS-native; Fish and Starship work on Linux too |
+| **Ghostty 1.0+** | [ghostty.org](https://ghostty.org) |
+| **Homebrew** | Used to install Fish and Starship if missing |
+| **A Nerd Font** | [nerdfonts.com](https://www.nerdfonts.com) — JetBrains Mono Nerd Font recommended |
 
 ---
 
-## Run Locally
+## Credits
 
-```bash
-git clone https://github.com/waino/ghostty-themes-lab
-cd ghostty-themes-lab
-# Just open index.html in a browser — no build step required
-open index.html
-# Or serve locally (for ES module support)
-npx serve .
-```
-
-> **Note:** ES modules (`import/export`) require a server. Use `npx serve .`, `python3 -m http.server`, or any static file server.
-
----
-
-## Credits & Acknowledgements
-
-This project builds on the work of these amazing theme creators:
+This project builds on the work of these theme creators:
 
 - [Catppuccin](https://github.com/catppuccin/catppuccin) — Catppuccin Mocha & Latte
 - [enkia/tokyo-night-vscode-theme](https://github.com/enkia/tokyo-night-vscode-theme) — Tokyo Night
@@ -157,26 +178,20 @@ This project builds on the work of these amazing theme creators:
 - [atom/atom](https://github.com/atom/atom) — One Dark
 - [shaunsingh/moonlight.nvim](https://github.com/shaunsingh/moonlight.nvim) — Moonlight
 - [ayu-theme/ayu-colors](https://github.com/ayu-theme/ayu-colors) — Ayu Dark
-- [material-theme](https://github.com/material-theme/vsc-material-theme) — Material Palenight
-- [ethanschoonover/solarized](https://github.com/altercation/solarized) — Solarized Dark
+- [material-theme/vsc-material-theme](https://github.com/material-theme/vsc-material-theme) — Material Palenight
+- [altercation/solarized](https://github.com/altercation/solarized) — Solarized Dark
 - [robb0wen/synthwave-vscode](https://github.com/robb0wen/synthwave-vscode) — Synthwave '84
 - [nyoom-engineering/oxocarbon.nvim](https://github.com/nyoom-engineering/oxocarbon.nvim) — Oxocarbon
 - [EdenEast/nightfox.nvim](https://github.com/EdenEast/nightfox.nvim) — Nightfox
 - [jolaleye/horizon-theme-vscode](https://github.com/jolaleye/horizon-theme-vscode) — Horizon
 
-### Tooling
-
-- [Ghostty](https://ghostty.org) — GPU-accelerated terminal by Mitchell Hashimoto
-- [Fish Shell](https://fishshell.com) — The friendly interactive shell
-- [Starship](https://starship.rs) — Cross-shell prompt
-- [Fisher](https://github.com/jorgebucaran/fisher) — Fish plugin manager
-- [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh) — Inspiration for plugins and prompt styles
+**Tooling:**
+[Ghostty](https://ghostty.org) · [Fish Shell](https://fishshell.com) · [Starship](https://starship.rs) · [Fisher](https://github.com/jorgebucaran/fisher) · [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh) (inspiration)
 
 ---
 
 ## License
 
-MIT © waino
+MIT © ya3924143
 
-Theme color palettes are the intellectual property of their respective creators.
-See individual theme repositories for their licenses.
+Theme color palettes are the intellectual property of their respective creators — see individual theme repositories for their licenses.

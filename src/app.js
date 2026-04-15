@@ -1,6 +1,4 @@
 // ghostty-themes-lab · app.js
-import { THEMES, COLOR_LABELS, COLOR_GROUPS, PROMPT_STYLES, FONTS, FISH_PLUGINS, BLANK_THEME } from './themes.js';
-import { generateGhosttyConfig, generateFishConfig, generateStarshipConfig, generateInstallScript } from './generator.js';
 
 // ── State ─────────────────────────────────────────────────────────────────────
 const state = {
@@ -280,7 +278,7 @@ function renderMiniPrompt(theme) {
   if (sty === 'agnoster') {
     return `
       <div class="pline" style="margin-top:5px;font-size:10px">
-        <span style="background:${c.magenta};color:${c.bg};padding:2px 6px;font-weight:700">waino</span>
+        <span style="background:${c.magenta};color:${c.bg};padding:2px 6px;font-weight:700">dev</span>
         <span style="color:${c.magenta};font-size:18px;line-height:1;vertical-align:middle"></span>
         <span style="background:${c.brightBlack};color:${c.fg};padding:2px 6px 2px 2px"> ~/projects</span>
         <span style="color:${c.brightBlack};font-size:18px;line-height:1;vertical-align:middle"></span>
@@ -290,7 +288,7 @@ function renderMiniPrompt(theme) {
       </div>
       <div ${col(c.blue)} style="margin-top:2px">src/ &nbsp;tests/ &nbsp;dist/</div>
       <div class="pline" style="margin-top:5px;font-size:10px">
-        <span style="background:${c.magenta};color:${c.bg};padding:2px 6px;font-weight:700">waino</span>
+        <span style="background:${c.magenta};color:${c.bg};padding:2px 6px;font-weight:700">dev</span>
         <span style="color:${c.magenta};font-size:18px;line-height:1;vertical-align:middle"></span>
         <span style="background:${c.brightBlack};color:${c.fg};padding:2px 6px 2px 2px"> ~/projects</span>
         <span style="color:${c.brightBlack};font-size:18px;line-height:1;vertical-align:middle"></span>
@@ -303,7 +301,7 @@ function renderMiniPrompt(theme) {
   if (sty === 'retro') {
     return `
       <div class="pline" style="margin-top:5px">
-        <span ${col(c.green)} style="font-weight:700;color:${c.green}">waino</span>
+        <span ${col(c.green)} style="font-weight:700;color:${c.green}">dev</span>
         <span style="color:${c.fg}">@</span>
         <span ${col(c.cyan)} style="font-weight:700;color:${c.cyan}">mac</span>
         <span style="color:${c.fg}">:</span>
@@ -314,7 +312,7 @@ function renderMiniPrompt(theme) {
       <div ${col(c.yellow)} style="margin-top:2px;font-size:9.5px;color:${c.yellow}">a3f1b2c feat: nutrition API</div>
       <div ${col(c.yellow)} style="font-size:9.5px;color:${c.yellow}">9e72da1 fix: JWT refresh</div>
       <div class="pline" style="margin-top:4px">
-        <span ${col(c.green)} style="font-weight:700;color:${c.green}">waino</span>
+        <span ${col(c.green)} style="font-weight:700;color:${c.green}">dev</span>
         <span style="color:${c.fg}">@</span>
         <span ${col(c.cyan)} style="font-weight:700;color:${c.cyan}">mac</span>
         <span style="color:${c.fg}">:~/projects$ </span>
@@ -972,7 +970,7 @@ window.randomizeColors = function() {
 };
 
 // ── Init ──────────────────────────────────────────────────────────────────────
-export function init() {
+function init() {
   renderGallery();
 
   $$('.nav-btn').forEach(btn => {
