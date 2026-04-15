@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghostty Themes Lab — 20 Presets · Fish · Starship · One-Click Setup</title>
+<meta name="description" content="Browse 20 Ghostty terminal themes, customize every color, and generate a one-click install script for Fish + Starship.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231e1e2e'/><text y='24' x='4' font-size='22'>👻</text></svg>">
+<link rel="stylesheet" href="styles/app.css">
+</head>
+<body>
+
+<!-- ── App Header ──────────────────────────────────────────────────────────── -->
+<header class="app-header">
+  <a class="header-logo" href="#" onclick="goToGallery(); return false">
+    <div class="header-logo-icon">👻</div>
+    <span class="header-logo-text">ghostty-themes-lab</span>
+  </a>
+
+  <nav class="header-nav">
+    <button class="nav-btn active" data-view="gallery">Gallery</button>
+    <button class="nav-btn" data-view="builder">Custom Builder</button>
+  </nav>
+
+  <div class="header-actions">
+    <a class="header-github" href="https://github.com/waino/ghostty-themes-lab" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+      </svg>
+      GitHub
+    </a>
+  </div>
+</header>
+
+<main class="app-main">
+
+<!-- ── Gallery View ──────────────────────────────────────────────────────── -->
+<section id="gallery-view" class="view active">
+  <div class="gallery-hero">
+    <h1>20 Terminal Theme Presets</h1>
+    <p>选择主题 → 自定义颜色 → 一键生成安装脚本</p>
+  </div>
+
+  <div class="features-row">
+    <div class="feature-pill">
+      <span class="fp-icon">✦</span>
+      <span>语法高亮 / 自动建议</span>
+      <span class="fp-val">Fish 原生</span>
+      <span class="fp-src">← OMZ highlight + autosuggestions</span>
+    </div>
+    <div class="feature-pill">
+      <span class="fp-icon">✦</span>
+      <span>目录跳转 z</span>
+      <span class="fp-val">jethrokuan/z</span>
+      <span class="fp-src">← OMZ z plugin</span>
+    </div>
+    <div class="feature-pill">
+      <span class="fp-icon">✦</span>
+      <span>fzf 模糊搜索</span>
+      <span class="fp-val">PatrickF1/fzf.fish</span>
+      <span class="fp-src">← OMZ fzf</span>
+    </div>
+    <div class="feature-pill">
+      <span class="fp-icon">✦</span>
+      <span>Powerlevel10k 感</span>
+      <span class="fp-val">Starship</span>
+      <span class="fp-src">← OMZ p10k</span>
+    </div>
+    <div class="feature-pill">
+      <span class="fp-icon">✦</span>
+      <span>git 别名 gs/glo/gd</span>
+      <span class="fp-val">config.fish</span>
+      <span class="fp-src">← OMZ git plugin</span>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" data-tag="all">All · 20</button>
+    <button class="filter-btn" data-tag="Dark">Dark</button>
+    <button class="filter-btn" data-tag="Light">Light</button>
+    <button class="filter-btn" data-tag="Minimal">Minimal</button>
+    <button class="filter-btn" data-tag="Powerline">Powerline</button>
+    <button class="filter-btn" data-tag="Retro">Retro</button>
+    <button class="filter-btn" data-tag="Neon">Neon</button>
+    <button class="filter-btn" data-tag="Special">Special</button>
+  </div>
+
+  <div class="theme-grid" id="theme-grid"></div>
+</section>
+
+<!-- ── Customize View ────────────────────────────────────────────────────── -->
+<section id="customize-view" class="view">
+  <div class="breadcrumb">
+    <a onclick="goToGallery()">Gallery</a>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-current" id="breadcrumb-current">Theme</span>
+  </div>
+
+  <div class="customize-layout">
+
+    <!-- Left: Preview + Config output -->
+    <div class="preview-panel">
+      <div id="preview-wrap"></div>
+
+      <!-- Config output tabs -->
+      <div class="config-tabs-wrap">
+        <div class="config-tab-bar">
+          <button class="config-tab-btn active" data-tab="install" onclick="switchConfigTab('install')">⚡ Install Script</button>
+          <button class="config-tab-btn" data-tab="ghostty"  onclick="switchConfigTab('ghostty')"> Ghostty</button>
+          <button class="config-tab-btn" data-tab="fish"     onclick="switchConfigTab('fish')">🐟 Fish</button>
+          <button class="config-tab-btn" data-tab="starship" onclick="switchConfigTab('starship')">🚀 Starship</button>
+        </div>
+
+        <div class="config-tab-content active" id="tab-install">
+          <textarea class="config-textarea" id="config-install" readonly spellcheck="false"></textarea>
+        </div>
+        <div class="config-tab-content" id="tab-ghostty">
+          <textarea class="config-textarea" id="config-ghostty" readonly spellcheck="false"></textarea>
+        </div>
+        <div class="config-tab-content" id="tab-fish">
+          <textarea class="config-textarea" id="config-fish" readonly spellcheck="false"></textarea>
+        </div>
+        <div class="config-tab-content" id="tab-starship">
+          <textarea class="config-textarea" id="config-starship" readonly spellcheck="false"></textarea>
+        </div>
+
+        <div class="config-actions">
+          <button class="btn primary" onclick="copyCurrentTab()">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
+            复制当前 Tab
+          </button>
+          <button class="btn success" onclick="copyInstallScript()">
+            ⚡ 复制一键安装脚本
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Settings -->
+    <div class="settings-panel">
+      <div id="color-sections"></div>
+      <div id="settings-sections"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Builder View ───────────────────────────────────────────────────────── -->
+<section id="builder-view" class="view">
+  <div class="builder-header">
+    <div>
+      <div class="builder-title">🎨 Custom Theme Builder</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:4px">从零构建你的专属终端配色</div>
+    </div>
+    <div class="builder-controls">
+      <select class="load-preset-select" id="load-preset-select" onchange="loadBuilderPreset(this.value)">
+        <option value="">— 从主题加载颜色 —</option>
+      </select>
+      <button class="randomize-btn" onclick="randomizeColors()">🎲 随机配色</button>
+    </div>
+  </div>
+
+  <div class="customize-layout">
+    <!-- Left: Preview + Config -->
+    <div class="preview-panel">
+      <div id="builder-preview-wrap"></div>
+
+      <!-- Name input -->
+      <div class="settings-section" style="background:var(--panel-bg);border:1px solid var(--border);border-radius:var(--radius-md)">
+        <div class="settings-section-body" style="padding:12px 14px">
+          <div class="gap-label">主题名称</div>
+          <input id="builder-name-input" type="text" placeholder="My Custom Theme"
+            style="width:100%;padding:7px 10px;border-radius:6px;border:1px solid var(--border);background:rgba(255,255,255,0.04);color:var(--text);font-size:13px;font-family:'JetBrains Mono',monospace;outline:none"
+            oninput="if(state&&state.activeTheme)state.activeTheme.name=this.value;updateConfigTabs()">
+        </div>
+      </div>
+
+      <!-- Config tabs (same as customize) -->
+      <div class="config-tabs-wrap">
+        <div class="config-tab-bar">
+          <button class="config-tab-btn active" data-tab="install" onclick="switchConfigTab('install')">⚡ Install Script</button>
+          <button class="config-tab-btn" data-tab="ghostty"  onclick="switchConfigTab('ghostty')"> Ghostty</button>
+          <button class="config-tab-btn" data-tab="fish"     onclick="switchConfigTab('fish')">🐟 Fish</button>
+          <button class="config-tab-btn" data-tab="starship" onclick="switchConfigTab('starship')">🚀 Starship</button>
+        </div>
+        <div class="config-tab-content active" id="tab-install">
+          <textarea class="config-textarea" id="config-install" readonly spellcheck="false"></textarea>
+        </div>
+        <div class="config-tab-content" id="tab-ghostty">
+          <textarea class="config-textarea" id="config-ghostty" readonly spellcheck="false"></textarea>
+        </div>
+        <div class="config-tab-content" id="tab-fish">
+          <textarea class="config-textarea" id="config-fish" readonly spellcheck="false"></textarea>
+        </div>
+        <div class="config-tab-content" id="tab-starship">
+          <textarea class="config-textarea" id="config-starship" readonly spellcheck="false"></textarea>
+        </div>
+        <div class="config-actions">
+          <button class="btn primary" onclick="copyCurrentTab()">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
+            复制当前 Tab
+          </button>
+          <button class="btn success" onclick="copyInstallScript()">⚡ 复制一键安装脚本</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Full color builder + settings -->
+    <div class="settings-panel">
+      <div class="settings-section">
+        <div class="settings-section-header" onclick="toggleSection(this)">
+          <span>颜色配置 (全部)</span><span class="section-toggle">▼</span>
+        </div>
+        <div class="settings-section-body">
+          <div class="builder-color-grid" id="builder-color-grid"></div>
+        </div>
+      </div>
+
+      <!-- Prompt style -->
+      <div class="settings-section">
+        <div class="settings-section-header" onclick="toggleSection(this)">
+          <span>Prompt 风格</span><span class="section-toggle">▼</span>
+        </div>
+        <div class="settings-section-body">
+          <div class="radio-group" id="builder-prompt-group">
+            <!-- rendered by JS via renderBuilderPromptGroup() -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Effects -->
+      <div id="builder-settings-sections"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Toast -->
+<div id="toast">✓ 已复制</div>
+
+<script type="module">
+import { init } from './src/app.js';
+
+// Expose state for inline handlers
+import { THEMES, FISH_PLUGINS, PROMPT_STYLES } from './src/themes.js';
+import { generateGhosttyConfig, generateFishConfig, generateStarshipConfig, generateInstallScript } from './src/generator.js';
+
+// Make these accessible to non-module inline handlers
+window.__gen = { generateGhosttyConfig, generateFishConfig, generateStarshipConfig, generateInstallScript };
+window.__themes = THEMES;
+window.__pluginDefs = FISH_PLUGINS;
+window.__promptStyles = PROMPT_STYLES;
+
+init();
+
+// After init, patch builder view to render prompt group
+setTimeout(() => {
+  const pg = document.querySelector('#builder-prompt-group');
+  if (pg && window.__promptStyles) {
+    pg.innerHTML = window.__promptStyles.map(ps => `
+      <div class="radio-item" onclick="setPromptStyle('${ps.id}')">
+        <div class="radio-circle"></div>
+        <div class="radio-text">
+          <span class="radio-label">${ps.label}</span>
+          <span class="radio-desc">${ps.desc}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+}, 100);
+</script>
+</body>
+</html>
