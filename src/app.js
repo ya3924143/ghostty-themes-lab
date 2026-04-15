@@ -79,6 +79,68 @@ function showView(name) {
   $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === name));
 }
 
+// ── Gallery card hover preview ────────────────────────────────────────────────
+let _cardHoverTimer = null;
+
+function showCardPreview(theme, cardEl) {
+  clearTimeout(_cardHoverTimer);
+  let pop = document.getElementById('card-hover-preview');
+  if (!pop) {
+    pop = document.createElement('div');
+    pop.id = 'card-hover-preview';
+    pop.className = 'card-hover-preview';
+    document.body.appendChild(pop);
+  }
+
+  const c = theme.colors;
+  const eff = theme.effects || { glow: theme.neon || false, glowStrength: theme.glowStrength || 8 };
+  const gs  = eff.glowStrength || 8;
+  const glowBox = eff.glow ? `box-shadow:0 0 ${gs*4}px ${c.cursor}55,0 0 ${gs*8}px ${c.cursor}22;` : '';
+  const scanOverlay = eff.scanlines
+    ? `<div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.05) 2px,rgba(0,0,0,.05) 4px);pointer-events:none;z-index:5"></div>`
+    : '';
+  const vigOverlay = eff.vignette
+    ? `<div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.65) 100%);pointer-events:none;z-index:6"></div>`
+    : '';
+
+  pop.innerHTML = `
+    <div class="chp-header" style="background:color-mix(in srgb,${c.bg} 85%,black);border-bottom:1px solid rgba(255,255,255,.07)">
+      <div style="display:flex;gap:5px">
+        <div style="width:9px;height:9px;border-radius:50%;background:#ff5f57"></div>
+        <div style="width:9px;height:9px;border-radius:50%;background:#febc2e"></div>
+        <div style="width:9px;height:9px;border-radius:50%;background:#28c840"></div>
+      </div>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,.3);margin-left:8px">${theme.name}</span>
+      <span style="font-size:9px;color:${c.cursor};background:${c.cursor}18;padding:1px 6px;border-radius:3px;margin-left:auto;font-family:'JetBrains Mono',monospace">${theme.vibe}</span>
+    </div>
+    <div style="background:${c.bg};padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.6;position:relative;${glowBox}">
+      ${renderRichPreview(theme)}
+      ${scanOverlay}${vigOverlay}
+    </div>
+  `;
+
+  const rect   = cardEl.getBoundingClientRect();
+  const vpW    = window.innerWidth;
+  const vpH    = window.innerHeight;
+  let left = rect.right + 10;
+  let top  = rect.top;
+
+  if (left + 310 > vpW) {
+    left = Math.max(8, rect.left - 320);
+  }
+  top = Math.min(top, vpH - 420);
+  top = Math.max(top, 8);
+
+  pop.style.cssText = `left:${left}px;top:${top}px;display:block`;
+}
+
+function hideCardPreview() {
+  _cardHoverTimer = setTimeout(() => {
+    const pop = document.getElementById('card-hover-preview');
+    if (pop) pop.style.display = 'none';
+  }, 80);
+}
+
 // ── Gallery ───────────────────────────────────────────────────────────────────
 function renderGallery() {
   const grid = $('#theme-grid');
@@ -88,6 +150,8 @@ function renderGallery() {
     card.className = 'theme-card';
     card.dataset.tags = t.tags.join(',');
     card.onclick = () => openCustomize(t);
+    card.addEventListener('mouseenter', () => showCardPreview(t, card));
+    card.addEventListener('mouseleave', hideCardPreview);
 
     const tagBadges = t.tags.map(tg => `<span class="card-tag">${tg}</span>`).join('');
 
@@ -293,32 +357,33 @@ function renderMiniPrompt(theme) {
 // ── Rich preview (full detail in customizer) ───────────────────────────────────
 function renderRichPreview(theme) {
   const c = theme.colors;
-  const n = theme.neon;
-  const gs = theme.glowStrength || 8;
-  const g = (color) => n ? `text-shadow:0 0 ${gs}px ${color},0 0 ${gs*1.6}px ${color}55` : '';
+  const eff = theme.effects || { glow: theme.neon || false, glowStrength: theme.glowStrength || 8 };
+  const n  = eff.glow ?? false;
+  const gs = eff.glowStrength ?? 8;
+  const g  = (color) => n ? `text-shadow:0 0 ${gs}px ${color},0 0 ${gs*1.6}px ${color}55;` : '';
   const promptHtml = renderMiniPrompt(theme);
 
   return promptHtml + `
     <div class="pline" style="margin-top:10px">
-      <span style="color:${c.blue};${g(c.blue)}">  </span>
-      <span style="color:${c.blue};font-weight:600;${g(c.blue)}">~/projects</span>
-      <span style="color:${c.brightBlack}"> on </span>
-      <span style="color:${c.green};${g(c.green)}"> main</span>
-      <span style="color:${c.green};${g(c.green)}"> ❯ </span>
-      <span style="color:${c.fg}">npm test</span>
+      <span style="color:${c.blue};${g(c.blue)}" data-colorkey="blue">  </span>
+      <span style="color:${c.blue};font-weight:600;${g(c.blue)}" data-colorkey="blue">~/projects</span>
+      <span style="color:${c.brightBlack}" data-colorkey="brightBlack"> on </span>
+      <span style="color:${c.green};${g(c.green)}" data-colorkey="green"> main</span>
+      <span style="color:${c.green};${g(c.green)}" data-colorkey="green"> ❯ </span>
+      <span style="color:${c.fg}" data-colorkey="fg">npm test</span>
     </div>
-    <div style="color:${c.brightBlack};margin-top:2px;font-size:11px">▶ Running 24 tests…</div>
-    <div style="color:${c.green};font-size:11px;${g(c.green)}">✓ health.test.ts &nbsp;&nbsp;12 passed · 84ms</div>
-    <div style="color:${c.green};font-size:11px;${g(c.green)}">✓ nutrition.test.ts &nbsp;8 passed · 213ms</div>
-    <div style="color:${c.yellow};font-size:11px;${g(c.yellow)}">⚠ sleep.test.ts &nbsp;&nbsp;&nbsp;1 skipped · 91ms</div>
-    <div style="color:${c.cyan};font-size:11px;margin-top:2px;${g(c.cyan)}">Coverage: 87.3% · 21 passed, 1 skipped · 388ms</div>
+    <div style="color:${c.brightBlack};margin-top:2px;font-size:11px" data-colorkey="brightBlack">▶ Running 24 tests…</div>
+    <div style="color:${c.green};font-size:11px;${g(c.green)}" data-colorkey="green">✓ health.test.ts &nbsp;&nbsp;12 passed · 84ms</div>
+    <div style="color:${c.green};font-size:11px;${g(c.green)}" data-colorkey="green">✓ nutrition.test.ts &nbsp;8 passed · 213ms</div>
+    <div style="color:${c.yellow};font-size:11px;${g(c.yellow)}" data-colorkey="yellow">⚠ sleep.test.ts &nbsp;&nbsp;&nbsp;1 skipped · 91ms</div>
+    <div style="color:${c.cyan};font-size:11px;margin-top:2px;${g(c.cyan)}" data-colorkey="cyan">Coverage: 87.3% · 21 passed, 1 skipped · 388ms</div>
     <div style="margin-top:8px;font-size:10.5px">
-      <span style="color:${c.brightBlack};${g(c.brightBlack)}">// autosuggestion demo (gray = Fish 自动建议)</span>
+      <span style="color:${c.brightBlack};${g(c.brightBlack)}" data-colorkey="brightBlack">// autosuggestion demo (gray = Fish 自动建议)</span>
     </div>
     <div class="pline" style="font-size:10.5px">
-      <span style="color:${c.green};${g(c.green)}"> ❯ </span>
-      <span style="color:${c.fg}">git push</span>
-      <span style="color:${c.brightBlack}"> origin main</span>
+      <span style="color:${c.green};${g(c.green)}" data-colorkey="green"> ❯ </span>
+      <span style="color:${c.fg}" data-colorkey="fg">git push</span>
+      <span style="color:${c.brightBlack}" data-colorkey="brightBlack"> origin main</span>
     </div>
   `;
 }
@@ -395,7 +460,8 @@ function renderColorSections() {
           ${group.keys.map(key => {
             const meta = COLOR_LABELS[key];
             return `
-              <div class="color-item" onclick="openColorPicker('${key}', this)">
+              <div class="color-item" onclick="openColorPicker('${key}', this)"
+                onmouseenter="highlightColorKey('${key}')" onmouseleave="clearColorHighlight()">
                 <div class="color-swatch" style="background:${c[key] || '#000'}" data-key="${key}"></div>
                 <div style="flex:1;min-width:0">
                   <div class="color-label">${meta?.zh || key}</div>
@@ -664,6 +730,36 @@ window.onEffectChange = function(key, value) {
   refreshPreview();
 };
 
+// ── Color key hover highlight ─────────────────────────────────────────────────
+window.highlightColorKey = function(key) {
+  clearColorHighlight();
+  // Highlight matching elements in the live preview
+  document.querySelectorAll(`#live-preview [data-colorkey="${key}"]`).forEach(el => {
+    el.classList.add('colorkey-highlight');
+  });
+  // For bg/selection: highlight the terminal background itself
+  if (key === 'bg' || key === 'selection') {
+    const term = document.querySelector('#live-preview .preview-terminal');
+    if (term) term.classList.add('colorkey-highlight-bg');
+  }
+  if (key === 'cursor') {
+    document.querySelectorAll('#live-preview .pcursor, #live-preview .pcursor-block').forEach(el =>
+      el.classList.add('colorkey-highlight-cursor'));
+  }
+};
+
+window.clearColorHighlight = function() {
+  document.querySelectorAll('#live-preview .colorkey-highlight').forEach(el =>
+    el.classList.remove('colorkey-highlight'));
+  const term = document.querySelector('#live-preview .preview-terminal');
+  if (term) {
+    term.classList.remove('colorkey-highlight-bg');
+    term.classList.remove('colorkey-highlight-cursor');
+  }
+  document.querySelectorAll('#live-preview .colorkey-highlight-cursor').forEach(el =>
+    el.classList.remove('colorkey-highlight-cursor'));
+};
+
 window.setCursorStyle = function(style) {
   state.settings.cursorStyle = style;
   document.querySelectorAll('.cursor-opt').forEach(el =>
@@ -783,7 +879,8 @@ function renderBuilderColorGrid() {
         ${group.keys.map(key => {
           const meta = COLOR_LABELS[key];
           return `
-            <div class="builder-color-item" onclick="openBuilderColorPicker('${key}', this)" title="${meta?.semantic || ''}">
+            <div class="builder-color-item" onclick="openBuilderColorPicker('${key}', this)" title="${meta?.semantic || ''}"
+              onmouseenter="highlightColorKey('${key}')" onmouseleave="clearColorHighlight()">
               <div class="builder-swatch" style="background:${c[key] || '#000'}" data-key="${key}"></div>
               <div class="builder-color-info">
                 <div class="builder-color-name">${meta?.zh || key}</div>
