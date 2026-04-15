@@ -482,6 +482,15 @@ body {
 }
 .color-item:hover .color-swatch { transform: scale(1.1); }
 .color-label { font-size: 10.5px; color: var(--text-muted); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.color-semantic {
+  font-size: 9px;
+  color: var(--text-dim);
+  font-family: 'JetBrains Mono', monospace;
+  margin-top: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .color-hex {
   font-family: 'JetBrains Mono', monospace;
   font-size: 9.5px;
@@ -701,12 +710,45 @@ input[type=range]::-webkit-slider-thumb {
 }
 .randomize-btn:hover { background: rgba(249,226,175,0.15); }
 
-/* Builder full color grid */
+/* Builder full color grid — outer container holds groups */
 .builder-color-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+/* Builder color groups */
+.builder-group {
+  display: flex;
+  flex-direction: column;
   gap: 8px;
-  margin-bottom: 16px;
+}
+.builder-group-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.builder-group-desc {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-dim);
+  font-size: 9px;
+  margin-left: 2px;
+}
+.builder-colors-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 6px;
 }
 .builder-color-item {
   background: var(--panel-bg);
@@ -718,6 +760,7 @@ input[type=range]::-webkit-slider-thumb {
   gap: 8px;
   cursor: pointer;
   transition: border-color var(--transition);
+  position: relative;
 }
 .builder-color-item:hover { border-color: var(--border-hover); }
 .builder-swatch {
@@ -728,6 +771,15 @@ input[type=range]::-webkit-slider-thumb {
 }
 .builder-color-info { flex: 1; min-width: 0; }
 .builder-color-name { font-size: 11px; color: var(--text); }
+.builder-color-semantic {
+  font-size: 9px;
+  color: var(--text-dim);
+  font-family: 'JetBrains Mono', monospace;
+  margin-top: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .builder-color-hex { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); }
 
 /* ── Toast ───────────────────────────────────────────────────────────────── */

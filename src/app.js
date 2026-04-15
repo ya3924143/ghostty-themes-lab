@@ -17,22 +17,13 @@ const state = {
   isBuilderMode: false,
 };
 
-// ── DOM refs ──────────────────────────────────────────────────────────────────
-const $ = (sel) => document.querySelector(sel);
-const $$ = (sel) => [...document.querySelectorAll(sel)];
-
 // ── Helpers ───────────────────────────────────────────────────────────────────
-function getMergedColors() {
-  if (!state.activeTheme) return {};
-  return { ...state.activeTheme.colors, ...state.customColors };
-}
-function getMergedSettings() {
-  if (!state.activeTheme) return {};
-  return { ...state.activeTheme.settings, ...state.settings };
-}
-function getPromptStyle() {
-  return state.promptStyle || (state.activeTheme && state.activeTheme.promptStyle) || 'minimal';
-}
+const $  = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+function getMergedColors()   { return { ...state.activeTheme?.colors, ...state.customColors }; }
+function getMergedSettings() { return { ...state.activeTheme?.settings, ...state.settings }; }
+function getPromptStyle()    { return state.promptStyle || state.activeTheme?.promptStyle || 'minimal'; }
 
 function showToast(msg) {
   const t = $('#toast');
@@ -43,6 +34,18 @@ function showToast(msg) {
 
 function copyToClipboard(text) {
   navigator.clipboard.writeText(text).then(() => showToast('✓ 已复制到剪贴板'));
+}
+
+// ── Neon glow helper ──────────────────────────────────────────────────────────
+// Returns an inline style string with neon text-shadow for neon themes
+function neonStyle(color, strength = 8) {
+  return `text-shadow: 0 0 ${strength}px ${color}, 0 0 ${strength * 2}px ${color}88, 0 0 ${strength * 3}px ${color}44;`;
+}
+
+function styleFor(color, theme) {
+  if (!theme?.neon) return `color:${color}`;
+  const s = theme.glowStrength || 8;
+  return `color:${color}; ${neonStyle(color, s)}`;
 }
 
 // ── Navigation ────────────────────────────────────────────────────────────────
@@ -56,18 +59,16 @@ function showView(name) {
 function renderGallery() {
   const grid = $('#theme-grid');
   grid.innerHTML = '';
-  THEMES.forEach(t => {
+  THEMES.forEach((t, idx) => {
     const card = document.createElement('div');
     card.className = 'theme-card';
     card.dataset.tags = t.tags.join(',');
     card.onclick = () => openCustomize(t);
 
-    const tagBadges = t.tags.map(tg =>
-      `<span class="card-tag">${tg}</span>`).join('');
-    const palette = t.palette || Object.values(t.colors).slice(0, 8);
+    const tagBadges = t.tags.map(tg => `<span class="card-tag">${tg}</span>`).join('');
 
     card.innerHTML = `
-      <div class="card-num">${String(t.id).padStart ? String(THEMES.indexOf(t) + 1).padStart(2,'0') : ''}</div>
+      <div class="card-num">${String(idx + 1).padStart(2, '0')}</div>
       <div class="card-mini-term" style="background:${t.colors.bg}">
         <div class="mini-chrome">
           <div class="mini-dot dot-r"></div>
@@ -79,13 +80,16 @@ function renderGallery() {
       </div>
       <div class="card-info">
         <div class="card-name" style="color:${t.colors.cursor}">${t.name}</div>
-        <div class="card-sub">${PROMPT_STYLES.find(p=>p.id===t.promptStyle)?.label || 'Starship'} · Fish</div>
+        <div class="card-sub">${PROMPT_STYLES.find(p => p.id === t.promptStyle)?.label || 'Starship'} · Fish</div>
         <div class="card-vibe" style="color:${t.colors.cursor};background:${t.colors.cursor}18">${t.vibe}</div>
-        <div class="card-palette">${Object.values(t.colors).slice(0,8).map(c =>
-          `<div class="palette-dot" style="background:${c}"></div>`).join('')}</div>
+        <div class="card-palette">${
+          Object.values(t.colors).slice(0, 8).map(c =>
+            `<div class="palette-dot" style="background:${c}"></div>`).join('')
+        }</div>
         <div class="card-tags">
           ${tagBadges}
           ${t.ghosttyBuiltin ? '<span class="card-tag builtin">内置</span>' : ''}
+          ${t.neon ? '<span class="card-tag" style="color:#ff7edb;background:#ff7edb18">Neon✦</span>' : ''}
         </div>
       </div>
     `;
@@ -102,66 +106,91 @@ function filterCards(tag) {
   });
 }
 
-// ── Mini prompt renderer ──────────────────────────────────────────────────────
+// ── Rich mini-prompt renderer ─────────────────────────────────────────────────
+// Renders a realistic terminal preview snippet for the given theme
 function renderMiniPrompt(theme) {
-  const c = theme.colors;
-  const style = theme.promptStyle;
-  const lines = [];
+  const c   = theme.colors;
+  const sty = theme.promptStyle;
+  const n   = theme.neon;  // neon glow flag
+  const gs  = theme.glowStrength || 8;
 
-  if (style === 'powerline') {
-    lines.push(`
+  // helper: apply color + optional glow
+  const col = (color, extra = '') =>
+    `style="${extra ? extra + ';' : ''}color:${color}${n ? `;text-shadow:0 0 ${gs}px ${color},0 0 ${gs*1.8}px ${color}66` : ''}"`;
+
+  if (sty === 'powerline') {
+    const bg1 = n ? `${c.blue}40` : `${c.blue}22`;
+    const bg2 = n ? `${c.green}40` : `${c.green}22`;
+    return `
       <div class="pline" style="margin-top:6px;font-size:10px">
-        <span style="background:${c.blue}22;color:${c.blue};padding:2px 7px;border-radius:3px 0 0 3px"> ~/projects</span>
-        <span style="color:${c.blue}22;font-size:16px;line-height:1;vertical-align:middle"></span>
-        <span style="background:${c.green}22;color:${c.green};padding:2px 7px 2px 4px"> main</span>
-        <span style="color:${c.green}22;font-size:16px;line-height:1;vertical-align:middle"></span>
-        <span style="color:${c.blue}"> $ </span>
-        <span style="color:${c.fg}">ls</span>
+        <span style="background:${bg1};color:${c.blue};padding:2px 7px;border-radius:3px 0 0 3px${n ? `;text-shadow:0 0 ${gs}px ${c.blue}` : ''}"> ~/projects</span>
+        <span style="color:${bg1};font-size:16px;line-height:1;vertical-align:middle"></span>
+        <span style="background:${bg2};color:${c.green};padding:2px 7px 2px 4px${n ? `;text-shadow:0 0 ${gs}px ${c.green}` : ''}"> main</span>
+        <span style="color:${bg2};font-size:16px;line-height:1;vertical-align:middle"></span>
+        <span ${col(c.blue)}> $ </span>
+        <span style="color:${c.fg}">ls src/</span>
       </div>
-      <div style="color:${c.blue};margin-top:2px">src/&nbsp; tests/&nbsp; dist/</div>
+      <div ${col(c.blue)} style="color:${c.blue};margin-top:2px${n ? `;text-shadow:0 0 6px ${c.blue}` : ''}">health/ &nbsp;nutrition/ &nbsp;sleep/</div>
       <div class="pline" style="margin-top:5px;font-size:10px">
-        <span style="background:${c.blue}22;color:${c.blue};padding:2px 7px;border-radius:3px 0 0 3px"> ~/projects</span>
-        <span style="color:${c.blue}22;font-size:16px;line-height:1;vertical-align:middle"></span>
-        <span style="background:${c.green}22;color:${c.green};padding:2px 7px 2px 4px"> main</span>
-        <span style="color:${c.green}22;font-size:16px;line-height:1;vertical-align:middle"></span>
-        <span style="color:${c.blue}"> $ </span>
-        <span class="pcursor-block" style="background:${c.cursor}"></span>
+        <span style="background:${bg1};color:${c.blue};padding:2px 7px;border-radius:3px 0 0 3px${n ? `;text-shadow:0 0 ${gs}px ${c.blue}` : ''}"> ~/projects</span>
+        <span style="color:${bg1};font-size:16px;line-height:1;vertical-align:middle"></span>
+        <span style="background:${bg2};color:${c.green};padding:2px 7px 2px 4px${n ? `;text-shadow:0 0 ${gs}px ${c.green}` : ''}"> main</span>
+        <span style="color:${bg2};font-size:16px;line-height:1;vertical-align:middle"></span>
+        <span ${col(c.blue)}> $ </span>
+        <span class="pcursor-block" style="background:${c.cursor}${n ? `;box-shadow:0 0 8px ${c.cursor}` : ''}"></span>
       </div>
-    `);
-  } else if (style === 'pure') {
-    lines.push(`
-      <div style="color:${c.magenta};margin-top:5px">~/projects/active</div>
-      <div style="color:${c.cyan}"> main ✓</div>
+    `;
+  }
+
+  if (sty === 'pure') {
+    return `
+      <div ${col(c.magenta)} style="margin-top:5px">~/projects/active</div>
+      <div ${col(c.cyan)}> main ✓</div>
       <div class="pline">
-        <span style="color:${c.cyan}">❯ </span>
-        <span style="color:${c.fg}">git log -2</span>
+        <span ${col(c.cyan)}>❯ </span>
+        <span style="color:${c.fg}">cat health.ts</span>
       </div>
-      <div style="color:${c.yellow};margin-top:2px;font-size:9.5px">a3f1b2c feat: nutrition</div>
-      <div class="pline" style="margin-top:4px">
-        <span style="color:${c.cyan}">❯ </span>
+      <div style="margin-top:2px;font-size:9.5px">
+        <span style="color:${c.brightBlack}">// score calculator</span>
+      </div>
+      <div style="font-size:9.5px">
+        <span ${col(c.blue)}>export </span>
+        <span ${col(c.magenta)}>function </span>
+        <span style="color:${c.fg}">calc(</span>
+        <span ${col(c.yellow)}>d</span>
+        <span style="color:${c.fg}">: </span>
+        <span ${col(c.cyan)}>Data</span>
+        <span style="color:${c.fg}">) {}</span>
+      </div>
+      <div class="pline" style="margin-top:5px">
+        <span ${col(c.cyan)}>❯ </span>
         <span class="pcursor" style="background:${c.cursor}"></span>
       </div>
-    `);
-  } else if (style === 'robbyrussell') {
-    lines.push(`
+    `;
+  }
+
+  if (sty === 'robbyrussell') {
+    return `
       <div class="pline" style="margin-top:5px">
-        <span style="color:${c.green};font-size:12px">➜ </span>
-        <span style="color:${c.blue}">projects </span>
+        <span style="color:${c.green};font-size:12px${n ? `;text-shadow:0 0 ${gs}px ${c.green}` : ''}">➜ </span>
+        <span ${col(c.blue)}>projects </span>
         <span style="color:${c.fg}">git:(</span>
-        <span style="color:${c.red}">main</span>
+        <span ${col(c.red)}>main</span>
         <span style="color:${c.fg}">) </span>
-        <span style="color:${c.yellow}">✗ </span>
+        <span ${col(c.yellow)}>✗ </span>
         <span style="color:${c.fg}">npm run build</span>
       </div>
-      <div style="color:${c.green};margin-top:2px">✓ Build complete</div>
+      <div ${col(c.green)} style="margin-top:2px">✓ Build → dist/</div>
       <div class="pline" style="margin-top:4px">
         <span style="color:${c.green};font-size:12px">➜ </span>
-        <span style="color:${c.blue}">projects </span>
+        <span ${col(c.blue)}>projects </span>
         <span class="pcursor" style="background:${c.cursor}"></span>
       </div>
-    `);
-  } else if (style === 'agnoster') {
-    lines.push(`
+    `;
+  }
+
+  if (sty === 'agnoster') {
+    return `
       <div class="pline" style="margin-top:5px;font-size:10px">
         <span style="background:${c.magenta};color:${c.bg};padding:2px 6px;font-weight:700">waino</span>
         <span style="color:${c.magenta};font-size:18px;line-height:1;vertical-align:middle"></span>
@@ -169,10 +198,9 @@ function renderMiniPrompt(theme) {
         <span style="color:${c.brightBlack};font-size:18px;line-height:1;vertical-align:middle"></span>
         <span style="background:${c.green};color:${c.bg};padding:2px 6px 2px 2px;font-weight:700"> main</span>
         <span style="color:${c.green};font-size:18px;line-height:1;vertical-align:middle"></span>
-        <span style="color:${c.fg}"> </span>
-        <span style="color:${c.fg}">ls src/</span>
+        <span style="color:${c.fg}"> ls</span>
       </div>
-      <div style="color:${c.blue};margin-top:2px">health/ nutrition/ sleep/</div>
+      <div ${col(c.blue)} style="margin-top:2px">src/ &nbsp;tests/ &nbsp;dist/</div>
       <div class="pline" style="margin-top:5px;font-size:10px">
         <span style="background:${c.magenta};color:${c.bg};padding:2px 6px;font-weight:700">waino</span>
         <span style="color:${c.magenta};font-size:18px;line-height:1;vertical-align:middle"></span>
@@ -181,124 +209,103 @@ function renderMiniPrompt(theme) {
         <span style="color:${c.fg}"> </span>
         <span class="pcursor" style="background:${c.cursor}"></span>
       </div>
-    `);
-  } else if (style === 'retro') {
-    lines.push(`
+    `;
+  }
+
+  if (sty === 'retro') {
+    return `
       <div class="pline" style="margin-top:5px">
-        <span style="color:${c.green};font-weight:700">waino</span>
+        <span ${col(c.green)} style="font-weight:700;color:${c.green}">waino</span>
         <span style="color:${c.fg}">@</span>
-        <span style="color:${c.cyan};font-weight:700">mac</span>
+        <span ${col(c.cyan)} style="font-weight:700;color:${c.cyan}">mac</span>
         <span style="color:${c.fg}">:</span>
-        <span style="color:${c.blue};font-weight:700">~/projects</span>
+        <span ${col(c.blue)} style="font-weight:700;color:${c.blue}">~/projects</span>
         <span style="color:${c.fg}">$ </span>
         <span style="color:${c.fg}">git log --oneline -2</span>
       </div>
-      <div style="color:${c.yellow};margin-top:2px;font-size:9.5px">a3f1b2c feat: API</div>
-      <div style="color:${c.yellow};font-size:9.5px">9e72da1 fix: auth</div>
+      <div ${col(c.yellow)} style="margin-top:2px;font-size:9.5px;color:${c.yellow}">a3f1b2c feat: nutrition API</div>
+      <div ${col(c.yellow)} style="font-size:9.5px;color:${c.yellow}">9e72da1 fix: JWT refresh</div>
       <div class="pline" style="margin-top:4px">
-        <span style="color:${c.green};font-weight:700">waino</span>
+        <span ${col(c.green)} style="font-weight:700;color:${c.green}">waino</span>
         <span style="color:${c.fg}">@</span>
-        <span style="color:${c.cyan};font-weight:700">mac</span>
-        <span style="color:${c.fg}">:</span>
-        <span style="color:${c.blue};font-weight:700">~/projects</span>
-        <span style="color:${c.fg}">$ </span>
-        <span class="pcursor-block" style="background:${c.cursor}"></span>
+        <span ${col(c.cyan)} style="font-weight:700;color:${c.cyan}">mac</span>
+        <span style="color:${c.fg}">:~/projects$ </span>
+        <span class="pcursor-block" style="background:${c.cursor}${n ? `;box-shadow:0 0 8px ${c.cursor}` : ''}"></span>
       </div>
-    `);
-  } else {
-    // Minimal Starship
-    lines.push(`
-      <div class="pline" style="margin-top:6px">
-        <span style="color:${c.blue}"> </span>&nbsp;
-        <span style="color:${c.blue};font-weight:600">~/projects</span>
-        <span style="color:${c.brightBlack}"> on </span>
-        <span style="color:${c.green}"> main</span>
-        <span style="color:${c.yellow}"> [!2]</span>
-        <span style="color:${c.green}"> ❯ </span>
-        <span style="color:${c.fg}">ls src/</span>
-      </div>
-      <div style="color:${c.blue};margin-top:2px">health/ &nbsp; nutrition/ &nbsp; sleep/</div>
-      <div class="pline" style="margin-top:4px">
-        <span style="color:${c.blue}"> </span>&nbsp;
-        <span style="color:${c.blue};font-weight:600">~/projects</span>
-        <span style="color:${c.brightBlack}"> on </span>
-        <span style="color:${c.green}"> main</span>
-        <span style="color:${c.green}"> ❯ </span>
-        <span class="pcursor" style="background:${c.cursor}"></span>
-      </div>
-    `);
-  }
-  return lines.join('');
-}
-
-// ── Live Preview ──────────────────────────────────────────────────────────────
-function updatePreviewColors() {
-  const c = getMergedColors();
-  const preview = $('#live-preview');
-  if (!preview) return;
-
-  Object.entries({
-    '--p-bg': c.bg, '--p-fg': c.fg, '--p-cursor': c.cursor,
-    '--p-sel': c.selection, '--p-black': c.black, '--p-red': c.red,
-    '--p-green': c.green, '--p-yellow': c.yellow, '--p-blue': c.blue,
-    '--p-magenta': c.magenta, '--p-cyan': c.cyan, '--p-white': c.white,
-    '--p-dim': c.brightBlack, '--p-bright': c.brightWhite,
-  }).forEach(([k, v]) => preview.style.setProperty(k, v));
-
-  // Apply background directly
-  const term = preview.querySelector('.preview-terminal');
-  const titlebar = preview.querySelector('.preview-titlebar');
-  if (term) term.style.background = c.bg;
-  if (titlebar) titlebar.style.background = `color-mix(in srgb, ${c.bg} 80%, black)`;
-
-  // Update titlebar text and tab
-  const activeTab = preview.querySelector('.preview-tab.active');
-  if (activeTab) activeTab.style.cssText = `background:${c.selection};color:${c.fg}`;
-  const inactiveTabs = preview.querySelectorAll('.preview-tab.inactive');
-  inactiveTabs.forEach(t => { t.style.color = c.brightBlack; });
-
-  // Update glow color on wrapper
-  const wrap = preview.closest('.live-preview-wrap');
-  if (wrap) {
-    wrap.style.setProperty('--preview-accent', c.cursor);
-    wrap.style.setProperty('--preview-blue', c.blue);
-    wrap.style.setProperty('--preview-cyan', c.cyan);
+    `;
   }
 
-  // Re-render terminal content with new colors
-  renderPreviewContent();
-}
-
-function renderPreviewContent() {
-  const t = state.activeTheme;
-  if (!t) return;
-  const c = getMergedColors();
-  const mockTheme = { ...t, colors: c };
-  const term = document.querySelector('.preview-terminal');
-  if (!term) return;
-  term.innerHTML = renderMiniPrompt(mockTheme) + `
-    <div class="pline" style="margin-top:8px">
-      <span style="color:${c.blue}"> </span>&nbsp;
-      <span style="color:${c.blue};font-weight:600">~/projects</span>
+  // ── Default: Starship minimal ─────────────────────────────────────────────
+  return `
+    <div class="pline" style="margin-top:6px">
+      <span ${col(c.blue)}>  </span>
+      <span ${col(c.blue)} style="font-weight:600;color:${c.blue}">~/projects</span>
       <span style="color:${c.brightBlack}"> on </span>
-      <span style="color:${c.green}"> main</span>
-      <span style="color:${c.green}"> ❯ </span>
+      <span ${col(c.green)} style="color:${c.green}"> main</span>
+      <span ${col(c.yellow)} style="color:${c.yellow}"> [!2]</span>
+      <span ${col(c.green)} style="color:${c.green}"> ❯ </span>
+      <span style="color:${c.fg}">cat health.ts</span>
+    </div>
+    <div style="margin-top:2px;font-size:9.5px">
+      <span style="color:${c.brightBlack}${n ? `;text-shadow:0 0 5px ${c.brightBlack}` : ''}">// health score module</span>
+    </div>
+    <div style="font-size:9.5px">
+      <span ${col(c.blue)} style="color:${c.blue}">export </span>
+      <span ${col(c.magenta)} style="color:${c.magenta}">function </span>
+      <span style="color:${c.fg}">calc(</span><span ${col(c.yellow)} style="color:${c.yellow}">d</span><span style="color:${c.fg}">: </span><span ${col(c.cyan)} style="color:${c.cyan}">Data</span><span style="color:${c.fg}">) {</span>
+    </div>
+    <div style="font-size:9.5px">
+      <span style="color:${c.fg}">  return </span><span ${col(c.yellow)} style="color:${c.yellow}">d.steps * 0.3</span>
+    </div>
+    <div class="pline" style="margin-top:4px">
+      <span ${col(c.blue)}>  </span>
+      <span ${col(c.blue)} style="font-weight:600;color:${c.blue}">~/projects</span>
+      <span ${col(c.green)} style="color:${c.green}"> ❯ </span>
+      <span class="pcursor" style="background:${c.cursor}${n ? `;box-shadow:0 0 8px ${c.cursor}` : ''}"></span>
+    </div>
+  `;
+}
+
+// ── Rich preview (full detail in customizer) ───────────────────────────────────
+function renderRichPreview(theme) {
+  const c = theme.colors;
+  const n = theme.neon;
+  const gs = theme.glowStrength || 8;
+  const g = (color) => n ? `text-shadow:0 0 ${gs}px ${color},0 0 ${gs*1.6}px ${color}55` : '';
+  const promptHtml = renderMiniPrompt(theme);
+
+  return promptHtml + `
+    <div class="pline" style="margin-top:10px">
+      <span style="color:${c.blue};${g(c.blue)}">  </span>
+      <span style="color:${c.blue};font-weight:600;${g(c.blue)}">~/projects</span>
+      <span style="color:${c.brightBlack}"> on </span>
+      <span style="color:${c.green};${g(c.green)}"> main</span>
+      <span style="color:${c.green};${g(c.green)}"> ❯ </span>
       <span style="color:${c.fg}">npm test</span>
     </div>
-    <div style="color:${c.brightBlack};margin-top:2px;font-size:11px">▶ Running 24 tests...</div>
-    <div style="color:${c.green};font-size:11px">✓ health.test.ts &nbsp; 12 passed · 84ms</div>
-    <div style="color:${c.green};font-size:11px">✓ nutrition.test.ts &nbsp; 8 passed · 213ms</div>
-    <div style="color:${c.yellow};font-size:11px">⚠ sleep.test.ts &nbsp; 1 skipped · 91ms</div>
-    <div style="color:${c.cyan};font-size:11px;margin-top:2px">Coverage: 87.3% · 21 passed, 1 skipped · 388ms</div>
+    <div style="color:${c.brightBlack};margin-top:2px;font-size:11px">▶ Running 24 tests…</div>
+    <div style="color:${c.green};font-size:11px;${g(c.green)}">✓ health.test.ts &nbsp;&nbsp;12 passed · 84ms</div>
+    <div style="color:${c.green};font-size:11px;${g(c.green)}">✓ nutrition.test.ts &nbsp;8 passed · 213ms</div>
+    <div style="color:${c.yellow};font-size:11px;${g(c.yellow)}">⚠ sleep.test.ts &nbsp;&nbsp;&nbsp;1 skipped · 91ms</div>
+    <div style="color:${c.cyan};font-size:11px;margin-top:2px;${g(c.cyan)}">Coverage: 87.3% · 21 passed, 1 skipped · 388ms</div>
+    <div style="margin-top:8px;font-size:10.5px">
+      <span style="color:${c.brightBlack};${g(c.brightBlack)}">// autosuggestion demo (gray = Fish 自动建议)</span>
+    </div>
+    <div class="pline" style="font-size:10.5px">
+      <span style="color:${c.green};${g(c.green)}"> ❯ </span>
+      <span style="color:${c.fg}">git push</span>
+      <span style="color:${c.brightBlack}"> origin main</span>
+    </div>
   `;
 }
 
 // ── Customize View ────────────────────────────────────────────────────────────
 function openCustomize(theme) {
-  state.activeTheme = theme;
+  state.activeTheme  = theme;
   state.customColors = {};
-  state.settings = {};
-  state.promptStyle = theme.promptStyle;
+  state.settings     = {};
+  state.promptStyle  = theme.promptStyle;
+  state.isBuilderMode = false;
   showView('customize');
   renderCustomizeView();
 }
@@ -306,46 +313,42 @@ function openCustomize(theme) {
 function renderCustomizeView() {
   const t = state.activeTheme;
   const c = getMergedColors();
-  const s = getMergedSettings();
 
-  // Breadcrumb
   $('#breadcrumb-current').textContent = t.name;
 
-  // Build preview window
   const previewWrap = $('#preview-wrap');
-  previewWrap.innerHTML = `
+  previewWrap.innerHTML = buildPreviewWindow(t, c, false);
+
+  renderColorSections();
+  renderSettingsSections();
+  updateConfigTabs();
+}
+
+function buildPreviewWindow(t, c, isBuilder) {
+  const titlebarBg = `color-mix(in srgb, ${c.bg} 80%, black)`;
+  const n = t.neon;
+  const gs = t.glowStrength || 8;
+  return `
     <div id="live-preview" class="live-preview-wrap">
-      <div class="preview-titlebar" style="background:color-mix(in srgb,${c.bg} 80%,black)">
+      <div class="preview-titlebar" style="background:${titlebarBg}">
         <div class="preview-dot dot-r"></div>
         <div class="preview-dot dot-y"></div>
         <div class="preview-dot dot-g"></div>
         <div class="preview-tabs">
-          <div class="preview-tab active" style="background:${c.selection};color:${c.fg}">
-            <span>~/projects</span>
+          <div class="preview-tab active" style="background:${c.selection};color:${c.fg}${n ? `;text-shadow:0 0 ${gs}px ${c.fg}44` : ''}">
+            ${isBuilder ? 'My Theme' : t.name.split(' ')[0]}
           </div>
-          <div class="preview-tab inactive" style="color:${c.brightBlack}">
-            <span>health-butler</span>
-          </div>
+          <div class="preview-tab inactive" style="color:${c.brightBlack}">~/projects</div>
         </div>
       </div>
       <div class="preview-terminal" style="background:${c.bg}">
-        ${renderMiniPrompt({ ...t, colors: c })}
+        ${renderRichPreview({ ...t, colors: c })}
       </div>
     </div>
   `;
-
-  // Color sections
-  renderColorSections();
-
-  // Settings sections
-  renderSettingsSections();
-
-  // Config tabs
-  updateConfigTabs();
 }
 
 function renderColorSections() {
-  const t = state.activeTheme;
   const c = getMergedColors();
   const container = $('#color-sections');
   if (!container) return;
@@ -353,24 +356,30 @@ function renderColorSections() {
   container.innerHTML = COLOR_GROUPS.map(group => `
     <div class="settings-section">
       <div class="settings-section-header" onclick="toggleSection(this)">
-        <span>${group.label}</span>
+        <span>${group.icon} ${group.label}</span>
+        ${group.desc ? `<span style="font-size:9px;color:var(--text-dim);margin-left:6px;font-weight:400">${group.desc}</span>` : ''}
         <span class="section-toggle">▼</span>
       </div>
       <div class="settings-section-body">
         <div class="color-grid">
-          ${group.keys.map(key => `
-            <div class="color-item" onclick="openColorPicker('${key}', this)">
-              <div class="color-swatch" style="background:${c[key] || '#000'}" data-key="${key}"></div>
-              <div style="flex:1;min-width:0">
-                <div class="color-label">${COLOR_LABELS[key]}</div>
-                <div class="color-hex">${c[key] || '#000000'}</div>
+          ${group.keys.map(key => {
+            const meta = COLOR_LABELS[key];
+            return `
+              <div class="color-item" onclick="openColorPicker('${key}', this)">
+                <div class="color-swatch" style="background:${c[key] || '#000'}" data-key="${key}"></div>
+                <div style="flex:1;min-width:0">
+                  <div class="color-label">${meta?.zh || key}</div>
+                  <div class="color-semantic">${meta?.semantic || ''}</div>
+                  <div class="color-hex">${c[key] || '#000000'}</div>
+                </div>
+                <input type="color" class="color-input" value="${c[key] || '#000000'}"
+                  data-key="${key}" oninput="onColorChange('${key}', this.value)">
               </div>
-              <input type="color" class="color-input" value="${c[key] || '#000000'}"
-                data-key="${key}" oninput="onColorChange('${key}', this.value)">
-            </div>
-          `).join('')}
+            `;
+          }).join('')}
         </div>
-        <button class="reset-colors-btn" onclick="resetGroupColors([${group.keys.map(k=>`'${k}'`).join(',')}])">
+        <button class="reset-colors-btn"
+          onclick="resetGroupColors([${group.keys.map(k => `'${k}'`).join(',')}])">
           ↺ 重置为主题默认色
         </button>
       </div>
@@ -379,67 +388,66 @@ function renderColorSections() {
 }
 
 function renderSettingsSections() {
-  const t = state.activeTheme;
   const s = getMergedSettings();
   const container = $('#settings-sections');
   if (!container) return;
 
-  // Ghostty effects
-  const effectsHtml = `
+  container.innerHTML = `
+    <!-- Effects -->
     <div class="settings-section">
       <div class="settings-section-header" onclick="toggleSection(this)">
-        <span>窗口效果</span><span class="section-toggle">▼</span>
+        <span>⚙ 窗口效果</span><span class="section-toggle">▼</span>
       </div>
       <div class="settings-section-body">
         <div class="slider-group">
           <div class="slider-item">
             <div class="slider-label">
-              <span>透明度</span>
-              <span class="slider-val" id="opacity-val">${s.opacity}</span>
+              <span>透明度</span><span class="slider-val" id="opacity-val">${s.opacity}</span>
             </div>
             <input type="range" min="0.5" max="1.0" step="0.01" value="${s.opacity}"
-              oninput="onSettingChange('opacity', parseFloat(this.value)); $('#opacity-val').textContent=this.value">
+              oninput="onSettingChange('opacity', parseFloat(this.value)); document.getElementById('opacity-val').textContent=parseFloat(this.value).toFixed(2)">
           </div>
           <div class="slider-item">
             <div class="slider-label">
-              <span>模糊强度</span>
-              <span class="slider-val" id="blur-val">${s.blur}</span>
+              <span>模糊强度</span><span class="slider-val" id="blur-val">${s.blur}</span>
             </div>
             <input type="range" min="0" max="30" step="1" value="${s.blur}"
-              oninput="onSettingChange('blur', parseInt(this.value)); $('#blur-val').textContent=this.value">
+              oninput="onSettingChange('blur', parseInt(this.value)); document.getElementById('blur-val').textContent=this.value">
           </div>
           <div class="slider-item">
-            <div class="slider-label"><span>水平内边距</span><span class="slider-val" id="px-val">${s.paddingX}</span></div>
+            <div class="slider-label">
+              <span>水平内边距</span><span class="slider-val" id="px-val">${s.paddingX}</span>
+            </div>
             <input type="range" min="4" max="32" step="2" value="${s.paddingX}"
-              oninput="onSettingChange('paddingX', parseInt(this.value)); $('#px-val').textContent=this.value">
+              oninput="onSettingChange('paddingX', parseInt(this.value)); document.getElementById('px-val').textContent=this.value">
           </div>
           <div class="slider-item">
-            <div class="slider-label"><span>垂直内边距</span><span class="slider-val" id="py-val">${s.paddingY}</span></div>
+            <div class="slider-label">
+              <span>垂直内边距</span><span class="slider-val" id="py-val">${s.paddingY}</span>
+            </div>
             <input type="range" min="4" max="28" step="2" value="${s.paddingY}"
-              oninput="onSettingChange('paddingY', parseInt(this.value)); $('#py-val').textContent=this.value">
+              oninput="onSettingChange('paddingY', parseInt(this.value)); document.getElementById('py-val').textContent=this.value">
           </div>
         </div>
         <div class="divider mt-8"></div>
         <div class="gap-label mt-8">光标样式</div>
         <div class="cursor-opts">
           ${['bar','block','underline'].map(cs =>
-            `<div class="cursor-opt ${s.cursorStyle===cs?'selected':''}" onclick="setCursorStyle('${cs}')">${cs}</div>`
+            `<div class="cursor-opt ${s.cursorStyle === cs ? 'selected' : ''}" onclick="setCursorStyle('${cs}')">${cs}</div>`
           ).join('')}
         </div>
       </div>
     </div>
-  `;
 
-  // Prompt style
-  const promptHtml = `
+    <!-- Prompt -->
     <div class="settings-section">
       <div class="settings-section-header" onclick="toggleSection(this)">
-        <span>Prompt 风格</span><span class="section-toggle">▼</span>
+        <span>✦ Prompt 风格</span><span class="section-toggle">▼</span>
       </div>
       <div class="settings-section-body">
         <div class="radio-group">
           ${PROMPT_STYLES.map(ps => `
-            <div class="radio-item ${getPromptStyle()===ps.id?'selected':''}" onclick="setPromptStyle('${ps.id}')">
+            <div class="radio-item ${getPromptStyle() === ps.id ? 'selected' : ''}" onclick="setPromptStyle('${ps.id}')">
               <div class="radio-circle"></div>
               <div class="radio-text">
                 <span class="radio-label">${ps.label}</span>
@@ -450,17 +458,15 @@ function renderSettingsSections() {
         </div>
       </div>
     </div>
-  `;
 
-  // Font
-  const fontHtml = `
+    <!-- Font -->
     <div class="settings-section">
       <div class="settings-section-header" onclick="toggleSection(this)">
-        <span>字体</span><span class="section-toggle">▼</span>
+        <span>A 字体</span><span class="section-toggle">▼</span>
       </div>
       <div class="settings-section-body">
         <select class="settings-select" onchange="onFontChange(this.value)">
-          ${FONTS.map(f => `<option ${f===state.font?'selected':''} value="${f}">${f}</option>`).join('')}
+          ${FONTS.map(f => `<option ${f === state.font ? 'selected' : ''} value="${f}">${f}</option>`).join('')}
         </select>
         <div class="font-row">
           <span class="font-label">字体大小:</span>
@@ -470,19 +476,17 @@ function renderSettingsSections() {
         </div>
       </div>
     </div>
-  `;
 
-  // Fish plugins
-  const pluginsHtml = `
+    <!-- Fish plugins -->
     <div class="settings-section">
       <div class="settings-section-header" onclick="toggleSection(this)">
-        <span>Fish 插件 (Fisher)</span><span class="section-toggle">▼</span>
+        <span>🐟 Fish 插件</span><span class="section-toggle">▼</span>
       </div>
       <div class="settings-section-body">
         <div class="checkbox-group">
           ${FISH_PLUGINS.map(p => `
-            <div class="checkbox-item ${state.enabledPlugins.includes(p.id)?'checked':''}"
-                onclick="togglePlugin('${p.id}', this)">
+            <div class="checkbox-item ${state.enabledPlugins.includes(p.id) ? 'checked' : ''}"
+              onclick="togglePlugin('${p.id}', this)">
               <div class="checkbox-box"></div>
               <div class="checkbox-text">
                 <div class="checkbox-label">${p.label}</div>
@@ -494,36 +498,57 @@ function renderSettingsSections() {
       </div>
     </div>
   `;
-
-  container.innerHTML = effectsHtml + promptHtml + fontHtml + pluginsHtml;
 }
 
-// ── Customize event handlers ───────────────────────────────────────────────────
+// ── Live preview update ───────────────────────────────────────────────────────
+function refreshPreview() {
+  const t = state.activeTheme;
+  if (!t) return;
+  const c = getMergedColors();
+  const mockTheme = { ...t, colors: c };
+
+  const term = document.querySelector('.preview-terminal');
+  if (term) {
+    term.style.background = c.bg;
+    term.innerHTML = renderRichPreview(mockTheme);
+  }
+  const titlebar = document.querySelector('.preview-titlebar');
+  if (titlebar) titlebar.style.background = `color-mix(in srgb, ${c.bg} 80%, black)`;
+
+  const activeTab = document.querySelector('.preview-tab.active');
+  if (activeTab) { activeTab.style.background = c.selection; activeTab.style.color = c.fg; }
+  const inactiveTabs = document.querySelectorAll('.preview-tab.inactive');
+  inactiveTabs.forEach(tab => { tab.style.color = c.brightBlack; });
+}
+
+// ── Event handlers (exposed to window for inline HTML) ────────────────────────
 window.onColorChange = function(key, value) {
   state.customColors[key] = value;
-  // Update swatch display
-  $$(`[data-key="${key}"]`).forEach(el => {
+  // Update all swatches for this key
+  document.querySelectorAll(`[data-key="${key}"]`).forEach(el => {
     if (el.classList.contains('color-swatch') || el.classList.contains('builder-swatch')) {
       el.style.background = value;
     }
-    const hex = el.closest('.color-item, .builder-color-item')?.querySelector('.color-hex, .builder-color-hex');
-    if (hex) hex.textContent = value;
+    const parent = el.closest('.color-item, .builder-color-item');
+    if (parent) {
+      const hex = parent.querySelector('.color-hex, .builder-color-hex');
+      if (hex) hex.textContent = value;
+    }
   });
-  updatePreviewColors();
+  refreshPreview();
   updateConfigTabs();
 };
 
 window.openColorPicker = function(key, itemEl) {
-  const input = itemEl.querySelector('.color-input') || itemEl.nextElementSibling;
-  if (input && input.type === 'color') input.click();
+  const input = itemEl.querySelector('.color-input');
+  if (input) input.click();
 };
 
 window.resetGroupColors = function(keys) {
-  const t = state.activeTheme;
-  if (!t) return;
-  keys.forEach(k => { delete state.customColors[k]; });
+  if (!state.activeTheme) return;
+  keys.forEach(k => delete state.customColors[k]);
   renderColorSections();
-  updatePreviewColors();
+  refreshPreview();
   updateConfigTabs();
 };
 
@@ -538,28 +563,21 @@ window.onSettingChange = function(key, value) {
 
 window.setCursorStyle = function(style) {
   state.settings.cursorStyle = style;
-  $$('.cursor-opt').forEach(el => el.classList.toggle('selected', el.textContent === style));
+  document.querySelectorAll('.cursor-opt').forEach(el =>
+    el.classList.toggle('selected', el.textContent.trim() === style));
   updateConfigTabs();
 };
 
 window.setPromptStyle = function(style) {
   state.promptStyle = style;
-  $$('.radio-item').forEach(el => {
-    el.classList.toggle('selected', el.getAttribute('onclick')?.includes(`'${style}'`));
-  });
-  renderPreviewContent();
+  document.querySelectorAll('.radio-item').forEach(el =>
+    el.classList.toggle('selected', el.getAttribute('onclick')?.includes(`'${style}'`)));
+  refreshPreview();
   updateConfigTabs();
 };
 
-window.onFontChange = function(font) {
-  state.font = font;
-  updateConfigTabs();
-};
-
-window.onFontSizeChange = function(size) {
-  state.fontSize = size;
-  updateConfigTabs();
-};
+window.onFontChange    = function(font) { state.font = font; updateConfigTabs(); };
+window.onFontSizeChange = function(sz)  { state.fontSize = sz; updateConfigTabs(); };
 
 window.togglePlugin = function(id, itemEl) {
   const idx = state.enabledPlugins.indexOf(id);
@@ -570,18 +588,15 @@ window.togglePlugin = function(id, itemEl) {
     state.enabledPlugins.push(id);
     itemEl.classList.add('checked');
   }
-  const box = itemEl.querySelector('.checkbox-box');
-  box.textContent = '';
-  if (state.enabledPlugins.includes(id)) box.innerHTML = '';
   updateConfigTabs();
 };
 
-// ── Config Tabs ───────────────────────────────────────────────────────────────
+// ── Config Tab logic ──────────────────────────────────────────────────────────
 function updateConfigTabs() {
   const t = state.activeTheme;
   if (!t) return;
   const cc = state.customColors;
-  const s = state.settings;
+  const s  = state.settings;
   const ps = getPromptStyle();
 
   const configs = {
@@ -592,36 +607,38 @@ function updateConfigTabs() {
   };
 
   Object.entries(configs).forEach(([tab, content]) => {
-    const ta = $(`#config-${tab}`);
-    if (ta) ta.value = content;
+    // Update both customize-view and builder-view textareas
+    document.querySelectorAll(`#config-${tab}`).forEach(ta => { ta.value = content; });
   });
 }
 
 window.switchConfigTab = function(tab) {
   state.activeConfigTab = tab;
-  $$('.config-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-  $$('.config-tab-content').forEach(c => c.classList.toggle('active', c.id === `tab-${tab}`));
+  document.querySelectorAll('.config-tab-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.config-tab-content').forEach(c =>
+    c.classList.toggle('active', c.id === `tab-${tab}`));
 };
 
 window.copyCurrentTab = function() {
-  const ta = $(`#config-${state.activeConfigTab}`);
+  const ta = document.querySelector(`#config-${state.activeConfigTab}`);
   if (ta) copyToClipboard(ta.value);
 };
 
 window.copyInstallScript = function() {
-  const ta = $('#config-install');
+  const ta = document.querySelector('#config-install');
   if (ta) copyToClipboard(ta.value);
 };
 
-// ── Builder View ──────────────────────────────────────────────────────────────
-function openBuilder(loadFrom) {
-  const base = loadFrom ? THEMES.find(t => t.id === loadFrom) : BLANK_THEME;
+// ── Custom Builder ────────────────────────────────────────────────────────────
+function openBuilder(loadFromId) {
+  const base = loadFromId ? THEMES.find(t => t.id === loadFromId) : null;
   state.activeTheme = JSON.parse(JSON.stringify(base || BLANK_THEME));
   state.activeTheme.id = 'custom';
   state.activeTheme.ghosttyBuiltin = false;
   state.customColors = {};
   state.settings = {};
-  state.promptStyle = state.activeTheme.promptStyle;
+  state.promptStyle  = state.activeTheme.promptStyle;
   state.isBuilderMode = true;
   showView('builder');
   renderBuilderView();
@@ -631,42 +648,21 @@ function renderBuilderView() {
   const t = state.activeTheme;
   const c = getMergedColors();
 
-  // Name input
   const nameInput = $('#builder-name-input');
   if (nameInput) nameInput.value = t.name;
 
-  // Load preset options
+  // Populate preset dropdown
   const presetSel = $('#load-preset-select');
   if (presetSel) {
     presetSel.innerHTML = `<option value="">— 从主题加载颜色 —</option>` +
       THEMES.map(th => `<option value="${th.id}">${th.name}</option>`).join('');
   }
 
-  // Preview
   const wrap = $('#builder-preview-wrap');
-  if (wrap) {
-    wrap.innerHTML = `
-      <div id="live-preview" class="live-preview-wrap">
-        <div class="preview-titlebar" style="background:color-mix(in srgb,${c.bg} 80%,black)">
-          <div class="preview-dot dot-r"></div>
-          <div class="preview-dot dot-y"></div>
-          <div class="preview-dot dot-g"></div>
-          <div class="preview-tabs">
-            <div class="preview-tab active" style="background:${c.selection};color:${c.fg}">My Theme</div>
-            <div class="preview-tab inactive" style="color:${c.brightBlack}">~/projects</div>
-          </div>
-        </div>
-        <div class="preview-terminal" style="background:${c.bg}">
-          ${renderMiniPrompt({ ...t, colors: c })}
-        </div>
-      </div>
-    `;
-  }
+  if (wrap) wrap.innerHTML = buildPreviewWindow(t, c, true);
 
-  // Full color grid
   renderBuilderColorGrid();
-
-  // Config tabs
+  renderBuilderPromptRadio();
   updateConfigTabs();
 }
 
@@ -675,16 +671,42 @@ function renderBuilderColorGrid() {
   const grid = $('#builder-color-grid');
   if (!grid) return;
 
-  const allKeys = Object.keys(COLOR_LABELS);
-  grid.innerHTML = allKeys.map(key => `
-    <div class="builder-color-item" onclick="openBuilderColorPicker('${key}', this)">
-      <div class="builder-swatch" style="background:${c[key] || '#000'}" data-key="${key}"></div>
-      <div class="builder-color-info">
-        <div class="builder-color-name">${COLOR_LABELS[key]}</div>
-        <div class="builder-color-hex">${c[key] || '#000000'}</div>
+  // Render in groups with section headers
+  grid.innerHTML = COLOR_GROUPS.map(group => `
+    <div class="builder-group">
+      <div class="builder-group-label">${group.icon} ${group.label} <span class="builder-group-desc">${group.desc || ''}</span></div>
+      <div class="builder-colors-row">
+        ${group.keys.map(key => {
+          const meta = COLOR_LABELS[key];
+          return `
+            <div class="builder-color-item" onclick="openBuilderColorPicker('${key}', this)" title="${meta?.semantic || ''}">
+              <div class="builder-swatch" style="background:${c[key] || '#000'}" data-key="${key}"></div>
+              <div class="builder-color-info">
+                <div class="builder-color-name">${meta?.zh || key}</div>
+                <div class="builder-color-semantic">${meta?.semantic || ''}</div>
+                <div class="builder-color-hex">${c[key] || '#000000'}</div>
+              </div>
+              <input type="color" class="color-input" value="${c[key] || '#000000'}"
+                data-key="${key}" oninput="onColorChange('${key}', this.value)"
+                style="position:absolute;opacity:0;width:0;height:0">
+            </div>
+          `;
+        }).join('')}
       </div>
-      <input type="color" class="color-input" value="${c[key] || '#000000'}"
-        data-key="${key}" oninput="onColorChange('${key}', this.value)" style="position:absolute;opacity:0;width:0;height:0">
+    </div>
+  `).join('');
+}
+
+function renderBuilderPromptRadio() {
+  const pg = $('#builder-prompt-group');
+  if (!pg) return;
+  pg.innerHTML = PROMPT_STYLES.map(ps => `
+    <div class="radio-item ${getPromptStyle() === ps.id ? 'selected' : ''}" onclick="setPromptStyle('${ps.id}')">
+      <div class="radio-circle"></div>
+      <div class="radio-text">
+        <span class="radio-label">${ps.label}</span>
+        <span class="radio-desc">${ps.desc}</span>
+      </div>
     </div>
   `).join('');
 }
@@ -702,67 +724,73 @@ window.loadBuilderPreset = function(id) {
   state.activeTheme.id = 'custom';
   state.activeTheme.ghosttyBuiltin = false;
   state.customColors = {};
-  state.promptStyle = theme.promptStyle;
+  state.promptStyle  = theme.promptStyle;
   renderBuilderView();
-  updatePreviewColors();
 };
 
 window.randomizeColors = function() {
-  const hsl = () => {
-    const h = Math.random() * 360;
-    const s = 50 + Math.random() * 40;
-    const l = 50 + Math.random() * 30;
-    return hslToHex(h, s, l);
+  const hsl = (h, s, l) => {
+    s /= 100; l /= 100;
+    const a = s * Math.min(l, 1 - l);
+    const f = n => {
+      const k = (n + h / 30) % 12;
+      return Math.round(255 * (l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1))).toString(16).padStart(2, '0');
+    };
+    return `#${f(0)}${f(8)}${f(4)}`;
   };
-  const bg = hslToHex(Math.random() * 360, 20 + Math.random() * 30, 8 + Math.random() * 15);
-  state.customColors = {
-    bg, fg: hslToHex(0, 0, 80 + Math.random() * 15),
-    cursor: hsl(), selection: hslToHex(0, 0, 20 + Math.random() * 10),
-    red: hsl(), green: hsl(), yellow: hsl(), blue: hsl(),
-    magenta: hsl(), cyan: hsl(),
+  const base = Math.random() * 360;
+  const bg = hsl(base, 15 + Math.random() * 20, 8 + Math.random() * 12);
+  const colors = {
+    bg,
+    fg:           hsl(base, 5, 80 + Math.random() * 15),
+    cursor:       hsl((base + 120) % 360, 70 + Math.random() * 20, 65 + Math.random() * 15),
+    selection:    hsl(base, 20, 20 + Math.random() * 8),
+    black:        hsl(base, 15, 18 + Math.random() * 8),
+    red:          hsl(0 + Math.random() * 20, 70 + Math.random() * 20, 60 + Math.random() * 10),
+    green:        hsl(100 + Math.random() * 40, 50 + Math.random() * 30, 55 + Math.random() * 15),
+    yellow:       hsl(40 + Math.random() * 20, 80 + Math.random() * 15, 65 + Math.random() * 10),
+    blue:         hsl((base + 60) % 360, 60 + Math.random() * 25, 60 + Math.random() * 15),
+    magenta:      hsl((base + 180) % 360, 55 + Math.random() * 25, 60 + Math.random() * 15),
+    cyan:         hsl((base + 90) % 360, 50 + Math.random() * 30, 60 + Math.random() * 15),
+    white:        hsl(base, 8, 72 + Math.random() * 15),
+    brightBlack:  hsl(base, 10, 35 + Math.random() * 10),
+    brightRed:    hsl(0 + Math.random() * 20, 75, 65),
+    brightGreen:  hsl(110 + Math.random() * 30, 55, 62),
+    brightYellow: hsl(45 + Math.random() * 15, 85, 70),
+    brightBlue:   hsl((base + 60) % 360, 65, 68),
+    brightMagenta:hsl((base + 180) % 360, 60, 68),
+    brightCyan:   hsl((base + 90) % 360, 55, 68),
+    brightWhite:  hsl(base, 5, 90 + Math.random() * 8),
   };
+  // Merge into customColors
+  Object.assign(state.customColors, colors);
   renderBuilderColorGrid();
-  updatePreviewColors();
+  const wrap = $('#builder-preview-wrap');
+  if (wrap) wrap.innerHTML = buildPreviewWindow(state.activeTheme, getMergedColors(), true);
   updateConfigTabs();
 };
-
-function hslToHex(h, s, l) {
-  s /= 100; l /= 100;
-  const a = s * Math.min(l, 1 - l);
-  const f = n => {
-    const k = (n + h / 30) % 12;
-    const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
-    return Math.round(255 * color).toString(16).padStart(2, '0');
-  };
-  return `#${f(0)}${f(8)}${f(4)}`;
-}
 
 // ── Init ──────────────────────────────────────────────────────────────────────
 export function init() {
   renderGallery();
 
-  // Nav buttons
   $$('.nav-btn').forEach(btn => {
     btn.onclick = () => {
-      const view = btn.dataset.view;
-      if (view === 'builder') {
+      if (btn.dataset.view === 'builder') {
         openBuilder();
       } else {
-        showView(view);
+        showView(btn.dataset.view);
       }
     };
   });
 
-  // Filter buttons
   $$('.filter-btn').forEach(btn => {
     btn.onclick = () => filterCards(btn.dataset.tag);
   });
 
-  // Gallery back link
   window.goToGallery = () => showView('gallery');
-
-  // Expose $ globally for inline event handlers
   window.$ = $;
+  window.state = state;
 
   showView('gallery');
 }
